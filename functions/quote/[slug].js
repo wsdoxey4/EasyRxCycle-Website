@@ -58,6 +58,7 @@ function render(q, client, prep, url) {
   const lines = Array.isArray(q.lines) ? q.lines : [];
   const subtotal = linesSubtotal(lines);
   const opts = Array.isArray(q.pay_options) && q.pay_options.length ? q.pay_options : ["full"];
+  const recurM = Number(q.recur_months) > 0 ? Math.min(12, Math.floor(Number(q.recur_months))) : 0;
   const expired = isExpired(q) && !["paid", "deposit_paid", "invoiced"].includes(q.status);
   const exempt = client && client.tax_exempt === true;
   const isWilliam = prep && /^william@easyrxcycle\.com$/i.test(prep.email || "");
@@ -96,7 +97,7 @@ function render(q, client, prep, url) {
   if (payable) {
     const btns = [];
     if (opts.includes("full")) btns.push(`<form method="post" action="/api/quote-pay"><input type="hidden" name="slug" value="${esc(slug)}"><input type="hidden" name="option" value="full">
-      <button class="btn primary" type="submit">Pay in full &middot; ${money(subtotal)}</button><div class="hint">Card or bank transfer (ACH)${exempt ? "" : ", plus tax where applicable"}</div></form>`);
+      <button class="btn primary" type="submit">${recurM ? `Start auto-pay &middot; ${money(subtotal)} every ${recurM} months` : `Pay in full &middot; ${money(subtotal)}`}</button><div class="hint">${recurM ? `Charged today, then automatically every ${recurM} months to the same card or bank account. Cancel anytime. ` : ""}Card or bank transfer (ACH)${exempt ? "" : ", plus tax where applicable"}</div></form>`);
     if (opts.includes("deposit")) btns.push(`<form method="post" action="/api/quote-pay"><input type="hidden" name="slug" value="${esc(slug)}"><input type="hidden" name="option" value="deposit">
       <button class="btn ${opts.includes("full") ? "ghost" : "primary"}" type="submit">Pay 50% deposit &middot; ${money(depositCents(subtotal))}</button><div class="hint">Your card or bank account is saved securely with Stripe, and the balance is charged when the job is complete.</div></form>`);
     if (opts.includes("invoice")) btns.push(`<details class="inv"${opts.length === 1 ? " open" : ""}><summary class="btn ghost">Pay by invoice / PO (Net 30)</summary>

@@ -35,8 +35,12 @@ export async function onRequestPost({ request, env }) {
     const client = await clientFor(db, q).catch(() => null);
     const taxRate = env.STRIPE_TAX_RATE_ID && !(client && client.tax_exempt === true) ? env.STRIPE_TAX_RATE_ID : null;
     const s = quoteSlug(q);
+    // Repeating quote (quotes.recur_months, e.g. 6): "full" starts a Stripe subscription that charges the same amount every
+    // N months. subscription_data.metadata.cart lets the shop webhook's existing renewal branch create each cycle's order;
+    // the session itself carries no metadata.cart, so the shop's checkout.session.completed branch still ignores it.
+    const recur = option === "full" && Number(q.recur_months) > 0 ? Math.min(12, Math.floor(Number(q.recur_months))) : 0;
     const f = new URLSearchParams();
-    f.set("mode", "payment");
+    f.set("mode", recur ? "subscription" : "payment");
     f.set("success_url", `${origin}/quote/${s}/?paid=1`);
     f.set("cancel_url", `${origin}/quote/${s}/`);
     f.set("billing_address_collection", "required");
@@ -55,18 +59,24 @@ export async function onRequestPost({ request, env }) {
       f.set(`line_items[${i}][price_data][unit_amount]`, String(l.unit));
       f.set(`line_items[${i}][price_data][tax_behavior]`, "exclusive");
       f.set(`line_items[${i}][price_data][product_data][name]`, l.name);
+      if (recur) { f.set(`line_items[${i}][price_data][recurring][interval]`, "month"); f.set(`line_items[${i}][price_data][recurring][interval_count]`, String(recur)); }
       if (taxRate) f.set(`line_items[${i}][tax_rates][0]`, taxRate);
     });
     if (option === "deposit") {
       f.set("customer_creation", "always");
       f.set("payment_intent_data[setup_future_usage]", "off_session");
       f.set("payment_intent_data[description]", `50% deposit · Quote ${q.quote_no}`);
+    } else if (recur) {
+      f.set("subscription_data[description]", `Quote ${q.quote_no} · every ${recur} months`);
+      const cart = lines.filter((l) => Number.isInteger(Number(l.qty)) && Number(l.qty) > 0 && (Number(l.price_cents) || 0) > 0 && l.sku)
+        .map((l) => ({ s: l.sku, q: Number(l.qty), c: Number(l.price_cents) }));
+      if (cart.length) f.set("subscription_data[metadata][cart]", JSON.stringify(cart));
     } else {
       f.set("payment_intent_data[description]", `Quote ${q.quote_no}`);
     }
     for (const [k, v] of Object.entries({ source: "quote", quote_id: q.id, quote_no: q.quote_no, option })) {
       f.set(`metadata[${k}]`, v);
-      f.set(`payment_intent_data[metadata][${k}]`, v);
+      f.set(recur ? `subscription_data[metadata][${k}]` : `payment_intent_data[metadata][${k}]`, v);
     }
     // Card + bank (ACH) named explicitly so quotes never depend on, or change, the shop's dashboard payment-method list.
     // If ACH isn't activated on the Stripe account yet, the same session is retried card-only.
