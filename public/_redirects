@@ -753,6 +753,14 @@
 /ashp/william /trade-shows/ashp-midyear/?rep=william&utm_source=tradeshow&utm_medium=events&utm_campaign=ashp-midyear&utm_content=rep-william 302
 /ashp/william/ /trade-shows/ashp-midyear/?rep=william&utm_source=tradeshow&utm_medium=events&utm_campaign=ashp-midyear&utm_content=rep-william 302
 
+# --- 2026-12-01 · Evergreen business-card QR links (any show, any day): /rep/<key> → /connect/ with that person's permanent code (RICK10 / CHUCK10 / WILLIAM10). ---
+/rep/rick /connect/?rep=rick&utm_source=business-card&utm_medium=events&utm_campaign=rep-card&utm_content=rep-rick 302
+/rep/rick/ /connect/?rep=rick&utm_source=business-card&utm_medium=events&utm_campaign=rep-card&utm_content=rep-rick 302
+/rep/chuck /connect/?rep=chuck&utm_source=business-card&utm_medium=events&utm_campaign=rep-card&utm_content=rep-chuck 302
+/rep/chuck/ /connect/?rep=chuck&utm_source=business-card&utm_medium=events&utm_campaign=rep-card&utm_content=rep-chuck 302
+/rep/william /connect/?rep=william&utm_source=business-card&utm_medium=events&utm_campaign=rep-card&utm_content=rep-william 302
+/rep/william/ /connect/?rep=william&utm_source=business-card&utm_medium=events&utm_campaign=rep-card&utm_content=rep-william 302
+
 # Pattern rules LAST: Cloudflare counts every rule after the first pattern rule as dynamic (100 max), 2026-11-02
 /our-solutions/regulated-medical-pharmaceutical-waste-services/sharps-waste-disposal/:state /our-solutions/sharps-disposal/:state/ 301
 /our-solutions/regulated-medical-pharmaceutical-waste-services/sharps-waste-disposal/:state/ /our-solutions/sharps-disposal/:state/ 301

@@ -15,6 +15,9 @@ const SHOWS = {
   "arkansas-stop-overdose-summit": { name: "2026 Arkansas Stop Overdose Summit", city: "Fort Smith, AR", icp: "Overdose prevention & medication disposal", code: "STOPOD10", expires: "2026-12-17" },
   "ashp-midyear": { name: "2026 ASHP Midyear Clinical Meeting & Exhibition", city: "Orlando, FL", icp: "Health-system pharmacy", code: "ASHP10", expires: "2027-01-08",
                     repCodes: { rick: "ASHPRICK", chuck: "ASHPCHUCK", william: "ASHPWILLIAM" } },
+  // Evergreen business cards (/rep/<key> → /connect/): permanent per-person codes, no expiry.
+  "card": { name: "Easy Rx Cycle", city: "", icp: null, code: "FIRST10", expires: null, generic: true,
+            repCodes: { rick: "RICK10", chuck: "CHUCK10", william: "WILLIAM10" } },
   "chicago-midwinter-2027": { name: "Chicago Midwinter 2027", city: "Chicago, IL", icp: "Dental practices & groups", code: "CDS10", expires: "2027-03-29" },
   "apha-2027": { name: "APhA2027", city: "Charlotte, NC", icp: "Pharmacists & pharmacy teams", code: "APHA10", expires: "2027-04-22" },
   "asca-2027": { name: "ASCA 2027", city: "Orlando, FL", icp: "Ambulatory surgery centers", code: "ASCA10", expires: "2027-05-03" },
@@ -44,11 +47,14 @@ export async function onRequestGet({ request, env }) {
   out.coupon = cr.ok ? "created" : (await cr.json()).error?.code || "exists";
   // Create a promotion code per show.
   for (const [slug, s] of Object.entries(SHOWS)) {
-    const pf = new URLSearchParams({ coupon: COUPON_ID, code: s.code, "restrictions[first_time_transaction]": "true", expires_at: String(Math.floor(new Date(s.expires + "T23:59:59Z").getTime() / 1000)) });
-    const pr = await fetch("https://api.stripe.com/v1/promotion_codes", { method: "POST", headers: sH, body: pf.toString() });
-    out[s.code] = pr.ok ? "created" : (await pr.json()).error?.message?.slice(0, 80) || "exists";
+    const exp = s.expires ? { expires_at: String(Math.floor(new Date(s.expires + "T23:59:59Z").getTime() / 1000)) } : {};
+    if (!s.generic) {
+      const pf = new URLSearchParams({ coupon: COUPON_ID, code: s.code, "restrictions[first_time_transaction]": "true", ...exp });
+      const pr = await fetch("https://api.stripe.com/v1/promotion_codes", { method: "POST", headers: sH, body: pf.toString() });
+      out[s.code] = pr.ok ? "created" : (await pr.json()).error?.message?.slice(0, 80) || "exists";
+    }
     for (const [rep, rc] of Object.entries(s.repCodes || {})) {
-      const rf = new URLSearchParams({ coupon: COUPON_ID, code: rc, "restrictions[first_time_transaction]": "true", expires_at: String(Math.floor(new Date(s.expires + "T23:59:59Z").getTime() / 1000)), "metadata[kind]": "rep", "metadata[rep]": rep, "metadata[show]": slug });
+      const rf = new URLSearchParams({ coupon: COUPON_ID, code: rc, "restrictions[first_time_transaction]": "true", ...exp, "metadata[kind]": "rep", "metadata[rep]": rep, "metadata[show]": slug });
       const rr = await fetch("https://api.stripe.com/v1/promotion_codes", { method: "POST", headers: sH, body: rf.toString() });
       out[rc] = rr.ok ? "created" : (await rr.json()).error?.message?.slice(0, 80) || "exists";
     }
@@ -86,7 +92,7 @@ export async function onRequestPost({ request, env }) {
       if (!Array.isArray(ex) || !ex.length) {
         await fetch(`${base}/rest/v1/quote_requests`, { method: "POST", headers: h, body: JSON.stringify({
           email, name: d.name || null, company: d.org || d.company || null, phone: d.phone || null, role: icp,
-          source: "events", status: "new", message: `Trade show: ${show ? show.name : d.show || "event"}${rep ? ` (met ${rep.name}, code ${code})` : ""}`,
+          source: "events", status: "new", message: `${show?.generic ? "Business card" : "Trade show: " + (show ? show.name : d.show || "event")}${rep ? ` (met ${rep.name}, code ${code})` : ""}`,
           utm: { utm_source: "tradeshow", utm_medium: "events", utm_campaign: d.show || "event", ...(rep ? { utm_content: `rep-${rep.key}`, rep: rep.key, rep_code: code } : {}) },
         }) });
       }
@@ -96,7 +102,7 @@ export async function onRequestPost({ request, env }) {
   // 2) HubSpot upsert (best-effort).
   if (env.HUBSPOT_PRIVATE_TOKEN) {
     try {
-      const props = { email, firstname: d.name || "", company: d.org || d.company || "", phone: d.phone || "", message: `Met ${rep ? rep.name + " " : ""}at ${show ? show.name : "a trade show"}`, lifecyclestage: "lead", hs_lead_status: "NEW" };
+      const props = { email, firstname: d.name || "", company: d.org || d.company || "", phone: d.phone || "", message: show?.generic ? `Scanned ${rep ? rep.name + "'s " : "a "}business card` : `Met ${rep ? rep.name + " " : ""}at ${show ? show.name : "a trade show"}`, lifecyclestage: "lead", hs_lead_status: "NEW" };
       if (icp) props.industry = icp;
       const h = { Authorization: `Bearer ${env.HUBSPOT_PRIVATE_TOKEN}`, "Content-Type": "application/json" };
       const r = await fetch(`https://api.hubapi.com/crm/v3/objects/contacts/${encodeURIComponent(email)}?idProperty=email`, { method: "PATCH", headers: h, body: JSON.stringify({ properties: props }) });
@@ -109,7 +115,7 @@ export async function onRequestPost({ request, env }) {
   if (env.RESEND_API_KEY && env.RESEND_FROM && code) {
     try {
       const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: env.RESEND_FROM, to: email, ...(rep ? { reply_to: rep.email } : {}), subject: `Your 10% show discount — code ${code}`, html: couponHtml(d.name, show, code, rep) }) });
+        body: JSON.stringify({ from: env.RESEND_FROM, to: email, ...(rep ? { reply_to: rep.email } : {}), subject: show?.generic ? `Your 10% off code: ${code}` : `Your 10% show discount — code ${code}`, html: couponHtml(d.name, show, code, rep) }) });
       emailed = r.ok ? "sent" : "err";
     } catch { emailed = "throw"; }
   }
@@ -125,7 +131,7 @@ function couponHtml(name, show, code, rep) {
     <tr><td style="background:#005770;padding:16px 28px;"><span style="color:#fff;font-size:19px;font-weight:bold;">Easy <span style="color:#7ad3ab;">Rx</span> Cycle</span></td></tr>
     <tr><td style="padding:28px;">
       <h1 style="margin:0 0 8px;font-size:22px;">Thanks for stopping by${name ? ", " + esc(name) : ""}.</h1>
-      <p style="margin:0 0 18px;color:#55646B;font-size:15px;line-height:1.55;">Great to meet you${show ? " at " + esc(show.name) : ""}. Here's your <b>10% off your first order</b> — good for 30 days.</p>
+      <p style="margin:0 0 18px;color:#55646B;font-size:15px;line-height:1.55;">Great to meet you${show && !show.generic ? " at " + esc(show.name) : ""}. Here's your <b>10% off your first order</b> — good for 30 days.</p>
       <div style="text-align:center;margin:0 0 22px;">
         <div style="display:inline-block;border:2px dashed #33C089;border-radius:12px;padding:14px 26px;">
           <div style="font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#177f86;margin-bottom:4px;">Your code</div>
