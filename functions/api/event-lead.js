@@ -13,12 +13,21 @@ const SHOWS = {
   "ems-world": { name: "EMS World Expo 2026",  city: "Orlando, FL",  icp: "EMS & fire departments", code: "EMSWORLD10", expires: "2026-11-01" },
   "aahp":      { name: "2026 AAHP",            city: "Little Rock, AR", icp: "Pharmacy & health systems", code: "AAHP10", expires: "2026-11-22" },
   "arkansas-stop-overdose-summit": { name: "2026 Arkansas Stop Overdose Summit", city: "Fort Smith, AR", icp: "Overdose prevention & medication disposal", code: "STOPOD10", expires: "2026-12-17" },
-  "ashp-midyear": { name: "2026 ASHP Midyear Clinical Meeting & Exhibition", city: "Orlando, FL", icp: "Health-system pharmacy", code: "ASHP10", expires: "2027-01-08" },
+  "ashp-midyear": { name: "2026 ASHP Midyear Clinical Meeting & Exhibition", city: "Orlando, FL", icp: "Health-system pharmacy", code: "ASHP10", expires: "2027-01-08",
+                    repCodes: { rick: "ASHPRICK", chuck: "ASHPCHUCK", william: "ASHPWILLIAM" } },
   "chicago-midwinter-2027": { name: "Chicago Midwinter 2027", city: "Chicago, IL", icp: "Dental practices & groups", code: "CDS10", expires: "2027-03-29" },
   "apha-2027": { name: "APhA2027", city: "Charlotte, NC", icp: "Pharmacists & pharmacy teams", code: "APHA10", expires: "2027-04-22" },
   "asca-2027": { name: "ASCA 2027", city: "Orlando, FL", icp: "Ambulatory surgery centers", code: "ASCA10", expires: "2027-05-03" },
   "iveccs-2027": { name: "IVECCS 2027", city: "Grapevine, TX", icp: "Veterinary & equine", code: "IVECCS27", expires: "2027-10-12" },
   "ncpa-2027": { name: "NCPA 2027", city: "San Antonio, TX", icp: "Independent pharmacies", code: "NCPA10", expires: "2027-10-28" },
+};
+// Booth staff. Each person's business card QR opens the show page with ?rep=<key>; the visitor then gets that person's
+// own code (show.repCodes), so the lead (quote_requests.utm.rep → deal owner) and the eventual order (orders.promo_code →
+// rep_codes table) are both credited to them. The portal trigger assign_rep_owner() reads rep_codes.
+const REPS = {
+  rick:    { name: "Rick Dovers",   first: "Rick",    email: "rick@easyrxcycle.com" },
+  chuck:   { name: "Chuck Miller",  first: "Chuck",   email: "chuck@easyrxcycle.com" },
+  william: { name: "William Doxey", first: "William", email: "william@easyrxcycle.com" },
 };
 const COUPON_ID = "tradeshow-10";   // 10% off, once — shared by every show promo code
 
@@ -38,6 +47,11 @@ export async function onRequestGet({ request, env }) {
     const pf = new URLSearchParams({ coupon: COUPON_ID, code: s.code, "restrictions[first_time_transaction]": "true", expires_at: String(Math.floor(new Date(s.expires + "T23:59:59Z").getTime() / 1000)) });
     const pr = await fetch("https://api.stripe.com/v1/promotion_codes", { method: "POST", headers: sH, body: pf.toString() });
     out[s.code] = pr.ok ? "created" : (await pr.json()).error?.message?.slice(0, 80) || "exists";
+    for (const [rep, rc] of Object.entries(s.repCodes || {})) {
+      const rf = new URLSearchParams({ coupon: COUPON_ID, code: rc, "restrictions[first_time_transaction]": "true", expires_at: String(Math.floor(new Date(s.expires + "T23:59:59Z").getTime() / 1000)), "metadata[kind]": "rep", "metadata[rep]": rep, "metadata[show]": slug });
+      const rr = await fetch("https://api.stripe.com/v1/promotion_codes", { method: "POST", headers: sH, body: rf.toString() });
+      out[rc] = rr.ok ? "created" : (await rr.json()).error?.message?.slice(0, 80) || "exists";
+    }
   }
   // Public first-order code for Google Merchant Center promotions (approved Oct 24, 2026): FIRST10, 10% off,
   // one use per new customer, through Dec 31, 2026 (Central).
@@ -56,7 +70,9 @@ export async function onRequestPost({ request, env }) {
   if (!d.email) return json({ ok: false, error: "Email is required." }, 400);
   const show = SHOWS[d.show] || null;
   const email = String(d.email).toLowerCase().trim();
-  const code = show ? show.code : null;
+  const repKey = String(d.rep || "").toLowerCase().replace(/[^a-z]/g, "");
+  const rep = REPS[repKey] ? { key: repKey, ...REPS[repKey] } : null;
+  const code = show ? (rep && show.repCodes?.[rep.key]) || show.code : null;
   const icp = show ? show.icp : (d.role || null);
 
   // 1) Save the lead to the portal DB (best-effort) — source=events, campaign=<show>, ICP.
@@ -70,8 +86,8 @@ export async function onRequestPost({ request, env }) {
       if (!Array.isArray(ex) || !ex.length) {
         await fetch(`${base}/rest/v1/quote_requests`, { method: "POST", headers: h, body: JSON.stringify({
           email, name: d.name || null, company: d.org || d.company || null, phone: d.phone || null, role: icp,
-          source: "events", status: "new", message: `Trade show: ${show ? show.name : d.show || "event"}`,
-          utm: { utm_source: "tradeshow", utm_medium: "events", utm_campaign: d.show || "event" },
+          source: "events", status: "new", message: `Trade show: ${show ? show.name : d.show || "event"}${rep ? ` (met ${rep.name}, code ${code})` : ""}`,
+          utm: { utm_source: "tradeshow", utm_medium: "events", utm_campaign: d.show || "event", ...(rep ? { utm_content: `rep-${rep.key}`, rep: rep.key, rep_code: code } : {}) },
         }) });
       }
     } catch { /* best-effort */ }
@@ -80,7 +96,7 @@ export async function onRequestPost({ request, env }) {
   // 2) HubSpot upsert (best-effort).
   if (env.HUBSPOT_PRIVATE_TOKEN) {
     try {
-      const props = { email, firstname: d.name || "", company: d.org || d.company || "", phone: d.phone || "", message: `Met at ${show ? show.name : "a trade show"}`, lifecyclestage: "lead", hs_lead_status: "NEW" };
+      const props = { email, firstname: d.name || "", company: d.org || d.company || "", phone: d.phone || "", message: `Met ${rep ? rep.name + " " : ""}at ${show ? show.name : "a trade show"}`, lifecyclestage: "lead", hs_lead_status: "NEW" };
       if (icp) props.industry = icp;
       const h = { Authorization: `Bearer ${env.HUBSPOT_PRIVATE_TOKEN}`, "Content-Type": "application/json" };
       const r = await fetch(`https://api.hubapi.com/crm/v3/objects/contacts/${encodeURIComponent(email)}?idProperty=email`, { method: "PATCH", headers: h, body: JSON.stringify({ properties: props }) });
@@ -93,7 +109,7 @@ export async function onRequestPost({ request, env }) {
   if (env.RESEND_API_KEY && env.RESEND_FROM && code) {
     try {
       const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: env.RESEND_FROM, to: email, subject: `Your 10% show discount — code ${code}`, html: couponHtml(d.name, show, code) }) });
+        body: JSON.stringify({ from: env.RESEND_FROM, to: email, ...(rep ? { reply_to: rep.email } : {}), subject: `Your 10% show discount — code ${code}`, html: couponHtml(d.name, show, code, rep) }) });
       emailed = r.ok ? "sent" : "err";
     } catch { emailed = "throw"; }
   }
@@ -102,7 +118,7 @@ export async function onRequestPost({ request, env }) {
 }
 
 function esc(s = "") { return String(s).replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c])); }
-function couponHtml(name, show, code) {
+function couponHtml(name, show, code, rep) {
   return `<!doctype html><html><body style="margin:0;background:#f5faf8;font-family:Arial,Helvetica,sans-serif;color:#123A44;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:24px 12px;"><tr><td align="center">
   <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e4ecea;">
@@ -119,7 +135,7 @@ function couponHtml(name, show, code) {
       <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto 4px;"><tr><td style="background:#33C089;border-radius:9px;">
         <a href="https://easyrxcycle.com/shop?utm_source=tradeshow&utm_medium=events&utm_campaign=${encodeURIComponent(show ? show.name : "event")}" style="display:inline-block;padding:13px 26px;color:#04321f;font-weight:bold;text-decoration:none;font-size:15px;">Shop mail-back kits &rarr;</a>
       </td></tr></table>
-      <p style="margin:18px 0 0;color:#8aa0a8;font-size:13px;">Apply the code at checkout. One-time use, first order, expires in 30 days. Questions? Just reply — I read every one. — William</p>
+      <p style="margin:18px 0 0;color:#8aa0a8;font-size:13px;">Apply the code at checkout. One-time use, first order, expires in 30 days. Questions? Just reply — I read every one. — ${rep ? esc(rep.first) : "William"}</p>
     </td></tr>
     <tr><td style="background:#0c2f38;padding:16px 28px;color:#9fb4b9;font-size:12px;">Easy Rx Cycle &middot; DEA-registered destruction &middot; Certificate of Destruction on every order</td></tr>
   </table></td></tr></table></body></html>`;

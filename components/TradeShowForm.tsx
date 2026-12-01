@@ -17,10 +17,12 @@ export default function TradeShowForm({ show, showName }: { show: string; showNa
     const email = String(fd.get("email") || "").trim();
     if (!email) { setErr("Please enter your email."); return; }
     setBusy(true); setErr("");
-    const payload = { name: String(fd.get("name") || ""), email, org: String(fd.get("org") || ""), phone: String(fd.get("phone") || ""), show };
+    // ?rep=<key> comes from a staff member's business-card QR (/ashp/rick → …?rep=rick); event-lead gives that person's code.
+    const rep = new URLSearchParams(window.location.search).get("rep") || "";
+    const payload = { name: String(fd.get("name") || ""), email, org: String(fd.get("org") || ""), phone: String(fd.get("phone") || ""), show, rep };
     let out: { code?: string } = {};
     try { out = await fetch("/api/event-lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), keepalive: true }).then((r) => r.json()); } catch { /* best-effort */ }
-    trackEvent("generate_lead", { lead_source: "tradeshow", campaign: showName });
+    trackEvent("generate_lead", { lead_source: "tradeshow", campaign: showName, ...(rep ? { rep } : {}) });
     setBusy(false); setCode(out.code || "check your email");
   }
 
