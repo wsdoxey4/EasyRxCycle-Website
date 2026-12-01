@@ -17,7 +17,15 @@ export const OUTBOUND_CODES = {
 };
 const EXPIRES = "2027-06-30";
 // [coupon id, % off, code, name] for association member programs (every order, no expiry).
-const AFFINITY_CODES = [["nsa-affinity-20", 20, "NSA20", "NSA members 20% off"]];
+const AFFINITY_CODES = [
+  ["nsa-affinity-20", 20, "NSA20", "NSA members 20% off"],
+  ["wms-affinity-10", 10, "WMS10", "Wyoming Medical Society members 10% off"],
+  ["noma-affinity-10", 10, "NOMA10", "Nevada Osteopathic (NOMA) members 10% off"],
+  ["ohioshelter-affinity-10", 10, "OHIOSHELTER10", "Ohio Animal Welfare Federation members 10% off"],
+  ["mdha-affinity-10", 10, "MDHA10", "Missouri Dental Hygienists' Association members 10% off"],
+  ["utahmed-affinity-10", 10, "UTAHMED10", "Utah members 10% off"],
+  ["papharm-affinity-10", 10, "PAPHARM10", "Pennsylvania pharmacy members 10% off"],
+];
 
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
