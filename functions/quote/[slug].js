@@ -72,16 +72,23 @@ function render(q, client, prep, url) {
     client && client.client_no ? `<b>Client no.</b> ${esc(client.client_no)}` : ""].filter(Boolean).join("<br>");
 
   const rows = lines.map((l) => `<tr>
-      <td class="c-svc"><div class="svc">${esc(l.description || l.sku || "Service")}</div>${l.detail ? `<div class="det">${esc(l.detail)}</div>` : ""}</td>
+      <td class="c-svc"><div class="svc">${esc(l.description || l.sku || "Service")}</div>${l.detail ? `<div class="det">${esc(l.detail)}</div>` : ""}${Number(l.list_cents) > Number(l.price_cents) ? `<div class="save">List ${money(l.list_cents)}. You save ${money(Number(l.list_cents) - Number(l.price_cents))} per ${esc(unitText(1, l.unit))}${l.save_label ? ` (${esc(l.save_label)})` : ""}.</div>` : ""}</td>
       <td class="r c-q">${esc(qtyText(l.qty))} ${esc(unitText(l.qty, l.unit))}</td>
       <td class="r c-u">${money(l.price_cents)}${l.unit === "lbs" ? " / lb" : ""}</td>
       <td class="r c-a">${money(lineCents(l))}</td></tr>`).join("");
   const shipNote = q.shipping_note || "Billed at cost, invoiced after shipment";
+  // Show the real tax and the total with tax when the quote carries a rate (quotes.tax_rate_pct, same flat rate Stripe charges).
+  const taxPct = !exempt && Number(q.tax_rate_pct) > 0 ? Number(q.tax_rate_pct) : 0;
+  const taxCents = taxPct ? Math.round(subtotal * taxPct / 100) : 0;
+  const grand = subtotal + taxCents;
+  const savings = lines.reduce((a, l) => a + (Number(l.list_cents) > Number(l.price_cents) ? (Number(l.list_cents) - Number(l.price_cents)) * (Number(l.qty) || 0) : 0), 0);
+  const per = recurM === 1 ? " per month" : recurM ? ` every ${recurM} months` : "";
   const totals = `
+    ${savings ? `<tr class="tot"><td colspan="2"></td><td class="r save b">Your savings</td><td class="r save b">${money(savings)}${per}</td></tr>` : ""}
     <tr class="tot"><td colspan="2"></td><td class="r b">Subtotal</td><td class="r b">${money(subtotal)}</td></tr>
     <tr class="tot"><td colspan="2"></td><td class="r">Shipping</td><td class="r">${esc(shipNote)}</td></tr>
-    <tr class="tot"><td colspan="2"></td><td class="r">Sales tax</td><td class="r">${exempt ? "Exempt (on file)" : "Added at checkout where applicable"}</td></tr>
-    <tr class="tot grand"><td colspan="2"></td><td class="r b">Total before shipping and tax</td><td class="r b">${money(subtotal)}</td></tr>`;
+    <tr class="tot"><td colspan="2"></td><td class="r">Sales tax${taxPct ? ` (${taxPct}%)` : ""}</td><td class="r">${exempt ? "Exempt (on file)" : taxPct ? money(taxCents) : "Added at checkout where applicable"}</td></tr>
+    <tr class="tot grand"><td colspan="2"></td><td class="r b">${taxPct ? `Total${per}` : exempt ? "Total" : "Total before shipping and tax"}</td><td class="r b">${money(taxPct ? grand : subtotal)}</td></tr>`;
 
   let status = "";
   if (q.status === "paid") status = banner("ok", "Paid in full. Thank you.", `We received your payment${q.paid_at ? ` on ${esc(fmtDate(q.paid_at))}` : ""}. A receipt is on its way to your email, and we'll be in touch to schedule your shipment.`);
@@ -97,7 +104,7 @@ function render(q, client, prep, url) {
   if (payable) {
     const btns = [];
     if (opts.includes("full")) btns.push(`<form method="post" action="/api/quote-pay"><input type="hidden" name="slug" value="${esc(slug)}"><input type="hidden" name="option" value="full">
-      <button class="btn primary" type="submit">${recurM ? `Start auto-pay &middot; ${money(subtotal)} every ${recurM} months` : `Pay in full &middot; ${money(subtotal)}`}</button><div class="hint">${recurM ? `Charged today, then automatically every ${recurM} months to the same card or bank account. Cancel anytime. ` : ""}Card or bank transfer (ACH)${exempt ? "" : ", plus tax where applicable"}</div></form>`);
+      <button class="btn primary" type="submit">${recurM ? `Start auto-pay &middot; ${money(taxPct ? grand : subtotal)}${per}` : `Pay in full &middot; ${money(taxPct ? grand : subtotal)}`}</button><div class="hint">${recurM ? `Charged today, then automatically${recurM === 1 ? " every month" : ` every ${recurM} months`} to the same card or bank account. Cancel anytime. ` : ""}Card or bank transfer (ACH)${exempt ? "" : taxPct ? ", tax included" : ", plus tax where applicable"}</div></form>`);
     if (opts.includes("deposit")) btns.push(`<form method="post" action="/api/quote-pay"><input type="hidden" name="slug" value="${esc(slug)}"><input type="hidden" name="option" value="deposit">
       <button class="btn ${opts.includes("full") ? "ghost" : "primary"}" type="submit">Pay 50% deposit &middot; ${money(depositCents(subtotal))}</button><div class="hint">Your card or bank account is saved securely with Stripe, and the balance is charged when the job is complete.</div></form>`);
     if (opts.includes("invoice")) btns.push(`<details class="inv"${opts.length === 1 ? " open" : ""}><summary class="btn ghost">Pay by invoice / PO (Net 30)</summary>
@@ -158,7 +165,7 @@ h1{font-family:Poppins,sans-serif;font-weight:700;font-size:clamp(21px,3vw,27px)
 .lines th{background:var(--teal);color:#fff;text-align:left;font:600 12.5px Poppins,sans-serif;padding:9px 10px}
 .lines td{padding:9px 10px;vertical-align:top;border-bottom:1px solid var(--line)}.lines tr.tot td{border:0;padding:5px 10px}
 .lines tr.grand td.r{background:var(--cloud);border-top:2px solid var(--teal)}.r{text-align:right;white-space:nowrap}.b{font-weight:700}
-.lines th:first-child,.lines td.c-svc{width:52%}.lines tr.tot td.r{white-space:normal}.svc{font-weight:600}.det{color:var(--slate);font-size:12.5px;margin-top:2px}
+.lines th:first-child,.lines td.c-svc{width:52%}.lines tr.tot td.r{white-space:normal}.svc{font-weight:600}.det{color:var(--slate);font-size:12.5px;margin-top:2px}.save{color:#1c9d6c;font-weight:600}div.save{font-size:12.5px;margin-top:3px}
 .box{background:var(--cloud);border-radius:12px;padding:6px 20px 12px;margin-top:20px}.box ul{margin:4px 0 0;padding-left:18px}.box li{margin:4px 0;font-size:14px}
 .body{margin:0;color:var(--slate);font-size:14px}.muted{color:var(--slate)}.small{font-size:13px}
 .accept h2{margin-top:0}.pay{display:grid;gap:14px;margin:10px 0 14px}.pay form{margin:0}
