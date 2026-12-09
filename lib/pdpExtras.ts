@@ -18,7 +18,7 @@ export const PDP_EXTRAS: Record<string, PdpExtra> = {
   sharps: {
     includes: "Includes the container, prepaid shipping both ways, destruction and your Certificate of Destruction.",
     accepts: "Needles, syringes, lancets and pen needles",
-    notFor: "Medications, chemo or red-bag biohazard waste (they have their own kits)",
+    notFor: "Medications, chemo or red-bag biohazard waste (they have their own kits), or Category A infectious substances, which can't be mailed",
     bestFor: { "1 Quart": "Very low volume", "1.25 Gallon": "Low volume", "2 Gallon": "Most offices", "9 Gallon": "Most clinics", "18 Gallon": "High volume", "28 Gallon": "Multi-provider sites" },
     bestValue: "2 Gallon",
     trust: MAILBACK_TRUST,
@@ -26,7 +26,7 @@ export const PDP_EXTRAS: Record<string, PdpExtra> = {
   biohazard: {
     includes: "Includes the mailer and liner, prepaid shipping both ways, destruction and your Certificate of Destruction.",
     accepts: "Blood-soaked gauze, dressings, gloves, cultures and contaminated PPE",
-    notFor: "Sharps or medications (use the sharps or pharmaceutical kit)",
+    notFor: "Sharps or medications (use the sharps or pharmaceutical kit), or Category A infectious substances, such as cultures of high-risk pathogens, which can't be mailed",
     bestFor: TIERED,
     trust: MAILBACK_TRUST,
   },
