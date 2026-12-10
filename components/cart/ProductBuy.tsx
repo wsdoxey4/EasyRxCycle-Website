@@ -1,6 +1,6 @@
 "use client";
 import { useState, type ReactNode } from "react";
-import { inCategory, money, autoshipCents, INTERVALS, EXPEDITE_CENTS, canExpedite, FREE_SHIP_THRESHOLD_CENTS } from "@/lib/shop";
+import { inCategory, money, autoshipCents, AUTOSHIP_INTERVALS, YEARLY, EXPEDITE_CENTS, canExpedite, FREE_SHIP_THRESHOLD_CENTS } from "@/lib/shop";
 import { PDP_EXTRAS, REVIEWS } from "@/lib/pdpExtras";
 import { useCart } from "./CartProvider";
 
@@ -9,7 +9,7 @@ export default function ProductBuy({ category, children }: { category: string; c
   const items = inCategory(category);
   const [sku, setSku] = useState(items[0]?.sku || "");
   const [qty, setQty] = useState(1);
-  const [plan, setPlan] = useState<"once" | "auto">("once");
+  const [plan, setPlan] = useState<"once" | "auto" | "year">("once");
   const [interval, setInterval] = useState("month");
   const [expedite, setExpedite] = useState(false);
   const { add, count, setOpen } = useCart();
@@ -17,15 +17,15 @@ export default function ProductBuy({ category, children }: { category: string; c
 
   const sel = items.find((p) => p.sku === sku) || items[0];
   const canExp = canExpedite(sel.sku);
-  const unit = plan === "auto" ? autoshipCents(sel.cents) : sel.cents;
+  const unit = plan === "auto" ? autoshipCents(sel.cents) : sel.cents;   // yearly = full price
   const total = unit * qty + (canExp && expedite ? EXPEDITE_CENTS : 0);
-  const addIt = () => add(sku, { qty, interval: plan === "auto" ? interval : null, expedite: canExp && expedite });
+  const addIt = () => add(sku, { qty, interval: plan === "auto" ? interval : plan === "year" ? YEARLY : null, expedite: canExp && expedite });
 
   return (
     <div className="buybox">
       <div className="buy-price">
         {money(unit)}{plan === "auto" && <span className="buy-was">{money(sel.cents)}</span>}
-        <span className="buy-per">{plan === "auto" ? " / delivery" : " each"}</span>
+        <span className="buy-per">{plan === "auto" ? " / delivery" : plan === "year" ? " / year" : " each"}</span>
       </div>
       {x?.includes && <p className="buy-includes">{x.includes}</p>}
 
@@ -52,11 +52,19 @@ export default function ProductBuy({ category, children }: { category: string; c
           <span className="bo-main">Auto-ship · {money(autoshipCents(sel.cents))} each</span>
           <span className="bo-sub">Save 20% · cancel anytime</span>
         </label>
+        <label className={"buy-opt buy-opt-year" + (plan === "year" ? " on" : "")}>
+          <input type="radio" name="plan" checked={plan === "year"} onChange={() => setPlan("year")} />
+          <span className="bo-main">Yearly refill · {money(sel.cents)} each</span>
+          <span className="bo-sub">Ships every 12 months · cancel anytime</span>
+        </label>
+        {plan === "year" && (
+          <p className="buy-year-note">Most offices only need one kit a year. Set it once and we&rsquo;ll send your next kit every 12 months at today&rsquo;s price, with a reminder before each one ships.</p>
+        )}
         {plan === "auto" && (
           <label className="buy-freq">
             <span>Delivery frequency</span>
             <select value={interval} onChange={(e) => setInterval(e.target.value)}>
-              {INTERVALS.map((i) => (<option key={i.key} value={i.key}>{i.label}</option>))}
+              {AUTOSHIP_INTERVALS.map((i) => (<option key={i.key} value={i.key}>{i.label}</option>))}
             </select>
           </label>
         )}

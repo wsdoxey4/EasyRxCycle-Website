@@ -35,7 +35,7 @@ const groups: { title: string; faqs: { q: string; a: string }[] }[] = [
   ]},
   { title: "Shop, pricing & auto-ship", faqs: [
     { q: "How is pricing handled?", a: "Kits are flat-rate and priced online — no hidden fees. Higher-volume or multi-site programs get a custom quote. PO, W-9, and tax-exempt purchasing are supported." },
-    { q: "How does auto-ship work?", a: "Choose auto-ship on any kit to save 20% and have it delivered automatically — monthly, every 2 or 3 months, or every 6 months. Change the frequency or cancel anytime. No contract." },
+    { q: "How does auto-ship work?", a: "Choose auto-ship on any kit to save 20% and have it delivered automatically — monthly, every 2 or 3 months, or every 6 months. Need a kit only once a year? Choose the yearly refill: same kit every 12 months at the regular price. Change the frequency or cancel anytime. No contract." },
     { q: "How is sales tax handled?", a: "Sales tax is calculated automatically at checkout based on your shipping address, in states where it applies." },
   ]},
 ];

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { inCategory, money, autoshipCents, canExpedite, INTERVALS, EXPEDITE_CENTS, BY_SKU } from "@/lib/shop";
+import { inCategory, money, planCents, canExpedite, INTERVALS, EXPEDITE_CENTS, BY_SKU } from "@/lib/shop";
 import { trackEvent } from "@/lib/track";
 import { getAttribution } from "@/lib/attribution";
 import AddressFields, { type Addr, blankAddr } from "@/components/AddressFields";
@@ -39,7 +39,7 @@ const FACILITIES = [
 const facLine = (cat: string): Line => ({ id: nid(), sku: DEFAULT_SKU[cat], qty: 1, interval: "3month", expedite: false });
 const seedLoc = (name: string, streams: string[]): Loc => ({ id: nid(), name, addr: blankAddr(), lines: streams.map(facLine) });
 
-function unitCents(l: Line) { const p = BY_SKU[l.sku]; if (!p) return 0; return l.interval ? autoshipCents(p.cents) : p.cents; }
+function unitCents(l: Line) { const p = BY_SKU[l.sku]; if (!p) return 0; return planCents(p.cents, l.interval); }
 const lineCents = (l: Line) => unitCents(l) * l.qty + (l.expedite && canExpedite(l.sku) ? EXPEDITE_CENTS : 0);
 const locCents = (loc: Loc) => loc.lines.reduce((s, l) => s + lineCents(l), 0);
 

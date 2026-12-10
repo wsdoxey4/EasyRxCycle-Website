@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 const faqs = [
   { q: "How do the mail-back kits work?", a: "Order online and we ship the kit to your door. Fill it, seal it, and drop it in the mail using the prepaid return label. We destroy the contents at our DEA-registered facility and send you a Certificate of Destruction. No pickups, no contract." },
   { q: "Is return shipping included?", a: "Yes. Every mail-back kit is prepaid both ways — the price includes shipping to you and the prepaid return label. Orders over $50 also ship free outbound." },
-  { q: "How does auto-ship work?", a: "Choose auto-ship on any kit to save 20% and have it delivered automatically — monthly, every 2 or 3 months, or every 6 months. You're billed each cycle, and you can change the frequency or cancel anytime through your Stripe customer portal. No contract." },
+  { q: "How does auto-ship work?", a: "Choose auto-ship on any kit to save 20% and have it delivered automatically — monthly, every 2 or 3 months, or every 6 months. Need a kit only once a year? Choose the yearly refill: same kit every 12 months at the regular price. You're billed each cycle, and you can change the frequency or cancel anytime through your Stripe customer portal. No contract." },
   { q: "How is sales tax handled?", a: "Sales tax is calculated automatically at checkout based on your shipping address, in states where it applies." },
   { q: "Do I get proof of destruction?", a: "Yes — every order includes a Certificate of Destruction once your kit is processed, for DEA, EPA, OSHA, and state compliance." },
 ];

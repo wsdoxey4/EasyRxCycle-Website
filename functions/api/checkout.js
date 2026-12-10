@@ -8,8 +8,10 @@ const FREE_SHIP_CENTS = 5000; // free shipping at $50+
 const FLAT_SHIP_CENTS = 995;  // otherwise $9.95
 const EXPEDITE_CENTS = 25000; // +$250, Controlled Substance only
 const AUTOSHIP = 0.2;         // 20% off
-const INTERVALS = { month: 1, "2month": 2, "3month": 3, "6month": 6 }; // all bill monthly with a count
+const INTERVALS = { month: 1, "2month": 2, "3month": 3, "6month": 6, year: 12 }; // all bill monthly with a count
 const autoshipCents = (c) => Math.round((c * (1 - AUTOSHIP)) / 100) * 100;
+// Yearly refill (2026-12-10): every 12 months at full list price, no auto-ship discount.
+const planCents = (c, interval) => (interval && interval !== "year" ? autoshipCents(c) : c);
 const canExpedite = (sku) => sku.startsWith("ERX-CTL");
 const isRestricted = (sku) => sku.startsWith("ERX-CTL");   // DEA manifest — controlled substances only (RCRA hazardous is not restricted)
 // Product image per SKU prefix (so the custom checkout summary can show the kit photo).
@@ -56,8 +58,8 @@ async function handlePost({ request, env }) {
     if (!p) return json({ ok: false, error: `Unknown item: ${it.sku}` }, 400);
     const qty = Math.max(1, Math.min(99, parseInt(it.qty, 10) || 1));
     const interval = it.interval && INTERVALS[it.interval] ? it.interval : null;
-    const unit = interval ? autoshipCents(p.c) : p.c;
-    line.push({ name: p.n + (interval ? " · auto-ship" : ""), cents: unit, qty, interval, sku: it.sku });
+    const unit = planCents(p.c, interval);
+    line.push({ name: p.n + (interval === "year" ? " · yearly refill" : interval ? " · auto-ship" : ""), cents: unit, qty, interval, sku: it.sku });
     cart.push({ s: it.sku, q: qty, c: unit });
     firstCharge += unit * qty;
     if (isRestricted(it.sku)) restricted.push(it.sku);

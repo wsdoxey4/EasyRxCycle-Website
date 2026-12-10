@@ -1,6 +1,6 @@
 "use client";
 import { useCart, lineId, lineTotal } from "./CartProvider";
-import { BY_SKU, money, INTERVALS, intervalLabel, EXPEDITE_CENTS } from "@/lib/shop";
+import { BY_SKU, money, INTERVALS, intervalLabel, planLabel, EXPEDITE_CENTS } from "@/lib/shop";
 import SaveCart from "./SaveCart";
 
 // Cross-sell: map each waste stream to its shop kit page. Retired medication kits (old carts) count as pharmaceutical.
@@ -41,7 +41,7 @@ export default function CartWidget() {
                 <div className="cd-item" key={id}>
                   <div className="cd-info">
                     <b>{p.family}</b><span>{p.size}</span>
-                    <span className={"cd-plan" + (l.interval ? " sub" : "")}>{l.interval ? `Auto-ship · ${intervalLabel(l.interval)} · save 20%` : "One-time"}</span>
+                    <span className={"cd-plan" + (l.interval ? " sub" : "")}>{planLabel(l.interval)}</span>
                     {l.expedite && <span className="cd-plan exp">⚡ Expedited +{money(EXPEDITE_CENTS)}</span>}
                   </div>
                   <div className="cd-right">
@@ -58,9 +58,9 @@ export default function CartWidget() {
 
             {hasSub && (
               <label className="cd-freq">
-                <span>Auto-ship delivery</span>
+                <span>Repeat delivery</span>
                 <select value={subInterval || "month"} onChange={(e) => changeInterval(e.target.value)}>
-                  {INTERVALS.map((i) => (<option key={i.key} value={i.key}>{i.label}</option>))}
+                  {INTERVALS.map((i) => (<option key={i.key} value={i.key}>{i.key === "year" ? "Every 12 months (full price)" : `${i.label} (save 20%)`}</option>))}
                 </select>
               </label>
             )}
@@ -83,7 +83,7 @@ export default function CartWidget() {
 
             <div className="cd-foot">
               <div className="cd-sub"><span>{hasSub ? "First order" : "Subtotal"}</span><span>{money(subtotal)}</span></div>
-              <p className="cd-tax">Shipping {freeShip ? "free" : "$9.95"} &middot; tax calculated at checkout{hasSub ? ` · auto-ship items renew ${intervalLabel(subInterval)?.toLowerCase()}, cancel anytime` : ""}</p>
+              <p className="cd-tax">Shipping {freeShip ? "free" : "$9.95"} &middot; tax calculated at checkout{hasSub ? ` · repeat items renew ${intervalLabel(subInterval)?.toLowerCase()}, cancel anytime` : ""}</p>
               {err && <p className="cd-err">{err}</p>}
               <button className="btn btn-primary cd-checkout" onClick={checkout} disabled={busy}>
                 {busy ? "Starting checkout…" : "Checkout securely"} <span className="ar">→</span>

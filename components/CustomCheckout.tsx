@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { STRIPE_PK } from "@/lib/site";
-import { BY_SKU, autoshipCents, INTERVALS, EXPEDITE_CENTS, canExpedite } from "@/lib/shop";
+import { BY_SKU, planCents, isYearly, INTERVALS, EXPEDITE_CENTS, canExpedite } from "@/lib/shop";
 import { getAttribution } from "@/lib/attribution";
 import { readPromo, savePromo, clearPromo } from "@/lib/startCarts";
 
@@ -9,7 +9,7 @@ const STORE_KEY = "erx_cart_v2";
 type Line = { sku: string; qty: number; interval?: string | null; expedite?: boolean };
 
 // Auto-ship frequency choices (subset of INTERVALS that make sense for kits).
-const IV_KEYS = ["month", "3month", "6month"];
+const IV_KEYS = ["month", "3month", "6month", "year"];
 const IV_OPTIONS = IV_KEYS.map((k) => INTERVALS.find((i) => i.key === k)!).filter(Boolean);
 const DEFAULT_IV = "3month";
 
@@ -39,7 +39,7 @@ const money = (v: any) => {
 const dollars = (c: number) => "$" + (c / 100).toFixed(2);
 // Normalize a US phone to E.164 (+1XXXXXXXXXX). Stripe accepts raw too, but this keeps our records clean.
 const normPhone = (v: string) => { const d = v.replace(/\D/g, ""); if (d.length === 10) return "+1" + d; if (d.length === 11 && d[0] === "1") return "+" + d; return v.trim(); };
-const unitCents = (l: Line) => { const b = BY_SKU[l.sku]?.cents || 0; return l.interval ? autoshipCents(b) : b; };
+const unitCents = (l: Line) => planCents(BY_SKU[l.sku]?.cents || 0, l.interval);
 const lineCents = (l: Line) => unitCents(l) * l.qty + (l.expedite ? EXPEDITE_CENTS : 0);
 const imgFor = (sku: string) => {
   const map: Record<string, string> = { "ERX-SHP": "sharps", "ERX-BIO": "biohazard", "ERX-PHW": "pharmaceutical", "ERX-MED": "medication-disposal", "ERX-CHM": "trace-chemo", "ERX-CTL": "controlled", "ERX-HAZ": "rcra", "ERX-ACR": "activated-charcoal" };
@@ -245,18 +245,18 @@ export default function CustomCheckout() {
                     </div>
                   </div>
                   <div className="co-item-amt">
-                    {on && <span className="co-was">{dollars(p.cents * l.qty)}</span>}
+                    {on && !isYearly(l.interval) && <span className="co-was">{dollars(p.cents * l.qty)}</span>}
                     {dollars(lineCents(l))}
                   </div>
                 </div>
                 <div className={"co-ship-row" + (on ? " on" : "")}>
                   <label className="co-ship-toggle">
                     <input type="checkbox" checked={on} disabled={busy} onChange={(e) => toggleAuto(i, e.target.checked)} />
-                    <span>Auto-ship &amp; save 20%</span>
+                    <span>{isYearly(l.interval) ? "Yearly refill, every 12 months" : "Auto-ship & save 20%"}</span>
                   </label>
                   {on && (
                     <select className="co-ship-iv" value={l.interval || DEFAULT_IV} disabled={busy} onChange={(e) => changeIv(i, e.target.value)}>
-                      {IV_OPTIONS.map((o) => <option key={o.key} value={o.key}>{o.label}</option>)}
+                      {IV_OPTIONS.map((o) => <option key={o.key} value={o.key}>{isYearly(o.key) ? "Every 12 months (full price)" : `${o.label} (save 20%)`}</option>)}
                     </select>
                   )}
                 </div>

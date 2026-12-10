@@ -88,7 +88,17 @@ export const INTERVALS: Interval[] = [
   { key: "2month", label: "Every 2 months", count: 2 },
   { key: "3month", label: "Every 3 months", count: 3 },
   { key: "6month", label: "Every 6 months", count: 6 },
+  { key: "year", label: "Every 12 months", count: 12 },
 ];
+// Yearly refill (William 2026-12-10): every 12 months at FULL price (no 20% off), so the 6-month plan stays the deal.
+export const YEARLY = "year";
+export const isYearly = (key?: string | null) => key === YEARLY;
+// The price of one unit on a plan: one-time = list, auto-ship = 20% off, yearly = list.
+export const planCents = (c: number, interval?: string | null) => (interval && !isYearly(interval) ? autoshipCents(c) : c);
+// The auto-ship frequencies that get 20% off (everything except yearly).
+export const AUTOSHIP_INTERVALS = INTERVALS.filter((i) => !isYearly(i.key));
+// What a recurring line is called: "Auto-ship · Every 3 months · save 20%" or "Yearly refill · Every 12 months".
+export const planLabel = (key?: string | null) => (!key ? "One-time" : isYearly(key) ? "Yearly refill · every 12 months" : `Auto-ship · ${intervalLabel(key)} · save 20%`);
 export const intervalLabel = (key?: string | null) => INTERVALS.find((i) => i.key === key)?.label || "";
 
 // --- Expedite add-on (Controlled Substance kit only) ---

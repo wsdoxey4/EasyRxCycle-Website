@@ -1,12 +1,12 @@
 "use client";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { BY_SKU, FREE_SHIP_THRESHOLD_CENTS, autoshipCents, canExpedite, EXPEDITE_CENTS } from "@/lib/shop";
+import { BY_SKU, FREE_SHIP_THRESHOLD_CENTS, planCents, canExpedite, EXPEDITE_CENTS } from "@/lib/shop";
 import { trackEvent } from "@/lib/track";
 
 export type Line = { sku: string; qty: number; interval?: string | null; expedite?: boolean };
 const STORE_KEY = "erx_cart_v2";
 export const lineId = (l: Line) => `${l.sku}|${l.interval || "once"}|${l.expedite ? "x" : ""}`;
-export const unitCents = (l: Line) => { const b = BY_SKU[l.sku]?.cents || 0; return l.interval ? autoshipCents(b) : b; };
+export const unitCents = (l: Line) => planCents(BY_SKU[l.sku]?.cents || 0, l.interval);
 export const lineTotal = (l: Line) => unitCents(l) * l.qty + (l.expedite ? EXPEDITE_CENTS : 0);
 
 type AddOpts = { qty?: number; interval?: string | null; expedite?: boolean };
@@ -66,4 +66,4 @@ export default function CartProvider({ children }: { children: ReactNode }) {
 
   return <CartCtx.Provider value={{ cart, count, subtotal, freeShip, toFree, hasSub, subInterval, open, setOpen, add, setQty, changeInterval, busy, err, checkout }}>{children}</CartCtx.Provider>;
 }
-function autoOrOne(base: number, interval: string | null) { return interval ? autoshipCents(base) : base; }
+function autoOrOne(base: number, interval: string | null) { return planCents(base, interval); }
