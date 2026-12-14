@@ -29,7 +29,7 @@ export const channels: Channel[] = [
     lead: "Give your members one DEA-registered partner for every regulated waste stream — sharps, biohazard, pharmaceutical, RCRA-hazardous, controlled substances, trace chemo, and more — with the credentials and documentation your compliance team expects.",
     intro: "We're contract-ready and built to onboard fast. Easy Rx Cycle serves healthcare facilities in all 50 states with mail-back kits and scheduled pickup, a Certificate of Destruction on every order — so adding us to your agreement is low-risk and high-value for members.",
     youGet: [
-      { t: "A contract-ready vendor", d: "Capability statement, credentials, and company data (NAICS 562119 · DUNS 10-953-4447) on file — fast to add to your agreement." },
+      { t: "A contract-ready vendor", d: "Capability statement, credentials, and company data (NAICS 562119 · UEI VNENV6F6EC79 · CAGE 90T67) on file — fast to add to your agreement." },
       { t: "Member pricing", d: "Competitive, consistent pricing your members can buy through the GPO — no contract or minimums on their end." },
       { t: "Every regulated stream", d: "One partner for sharps, biohazard/RMW, pharmaceutical, RCRA-hazardous, controlled substances, trace chemo, mail-back kits, and reverse distribution." },
       { t: "Dedicated onboarding & support", d: "A single point of contact for your team and white-glove onboarding for members." },
@@ -232,7 +232,7 @@ export const ECONOMICS: Record<string, { t: string; d: string }[]> = {
 // Objection-handling FAQ per channel (also feeds FAQPage schema).
 export const CHANNEL_FAQ: Record<string, { q: string; a: string }[]> = {
   gpos: [
-    { q: "Are you contract-ready?", a: "Yes. We have the capability statement, credentials, and company data (NAICS 562119 · DUNS 10-953-4447) on file and can be added to your agreement quickly." },
+    { q: "Are you contract-ready?", a: "Yes. We have the capability statement, credentials, and company data (NAICS 562119 · UEI VNENV6F6EC79 · CAGE 90T67) on file and can be added to your agreement quickly." },
     { q: "Can you serve members nationwide?", a: "Yes — mail-back to all 50 states plus scheduled pickup for higher-volume members, across every regulated waste stream." },
     { q: "Who supports our members?", a: "We do. Members get direct onboarding and support, with a Certificate of Destruction on every order and records retained per DEA requirements." },
     { q: "What does it cost members?", a: "Members buy at agreed contract pricing with no contract or minimums on their end. We build the pricing structure around how your members purchase." },

@@ -60,7 +60,7 @@ const creds = [
   { t: "DOT / PHMSA", d: "Hazardous-materials shipping compliance for regulated waste in transit — trained, packaged, and manifested correctly.", s: "Trained & compliant" },
   { t: "HIPAA & BAA", d: "We handle protected health information to HIPAA standards and sign a Business Associate Agreement for covered clients.", s: "BAA available on request" },
   { t: "Registered legal entity", d: "Easy Rx Cycle is a registered DBA of Arkansas Redistributors, LLC — a compliant, established business operating since 2018.", s: "DBA on file (Arkansas)" },
-  { t: "Company data & identifiers", d: "The vendor-setup data your procurement or AP team needs to onboard us — classification and business identifiers on file.", s: "NAICS 562119 · DUNS 10-953-4447" },
+  { t: "Company data & identifiers", d: "The vendor-setup data your procurement or AP team needs to onboard us — classification and business identifiers on file.", s: "NAICS 562119 · UEI VNENV6F6EC79 · CAGE 90T67" },
 ];
 
 const downloads = [

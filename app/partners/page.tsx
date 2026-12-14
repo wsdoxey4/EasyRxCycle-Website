@@ -132,7 +132,7 @@ export default function Page() {
                 "EPA/RCRA, DOT/PHMSA, and HIPAA/BAA compliant across all 50 states",
                 "A Certificate of Destruction on every order — your accounts stay audit-ready",
                 "Records access-controlled, backed up, and kept in a fireproof safe",
-                "Vendor data on file: NAICS 562119 · DUNS 10-953-4447 · DBA of Arkansas Redistributors, LLC (since 2018)",
+                "Vendor data on file: NAICS 562119 · UEI VNENV6F6EC79 · CAGE 90T67 · DBA of Arkansas Redistributors, LLC (since 2018)",
                 "No contract, no minimums — buy or refer as your accounts need",
               ].map((t) => (<li key={t}>{check}<span>{t}</span></li>))}
             </ul>

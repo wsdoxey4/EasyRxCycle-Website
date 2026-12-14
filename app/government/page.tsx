@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   { q: "Can we pay with a purchase order or government purchase card?", a: "Yes. We accept purchase orders with invoicing, government purchase cards (P-cards), and standard card payment at checkout. Tax-exempt agencies can submit their exemption certificate online." },
-  { q: "What vendor paperwork can you provide?", a: "A W-9, our capability statement, a line card, a sample Certificate of Destruction, and our NAICS and DUNS identifiers. Registration numbers and permits are provided to procurement and compliance teams on request." },
+  { q: "What vendor paperwork can you provide?", a: "A W-9, our capability statement, a line card, a sample Certificate of Destruction, and our NAICS, UEI and CAGE identifiers. Registration numbers and permits are provided to procurement and compliance teams on request." },
   { q: "Do you serve agencies outside Arkansas?", a: "Yes. Prepaid mail-back kits ship to all 50 states, and pickup is available for larger or recurring volumes." },
   { q: "Can you help with drugs collected through a take-back program?", a: "Yes. We work with agencies on collected and take-back medications. Call us and we will walk through your program and the paperwork that applies before anything ships." },
   { q: "How fast can we get a quote?", a: "Same-day quotes. Send us your waste streams and approximate volume and we will price it, including any multi-site or recurring schedule." },
@@ -117,7 +117,7 @@ export default function Page() {
             </div>
             <ul className="covers" style={{ marginTop: "24px" }}>
               {[
-                "NAICS 562119 · DUNS 10-953-4447",
+                "NAICS 562119 · UEI VNENV6F6EC79 · CAGE 90T67",
                 "Purchase orders with invoicing, government purchase cards, and card checkout",
                 "Tax-exempt purchasing supported",
                 "Same-day quotes, including multi-site and recurring schedules",
