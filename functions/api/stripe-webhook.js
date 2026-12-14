@@ -129,12 +129,18 @@ export async function onRequestPost({ request, env }) {
     const inv = event.data.object || {};
     if (inv.billing_reason !== "subscription_cycle") return new Response("not a renewal", { status: 200 });
     if (inv.paid === false) return new Response("unpaid", { status: 200 });
-    let cart = parseCart(inv.subscription_details?.metadata?.cart);
-    if (!cart.length && env.STRIPE_SECRET_KEY && inv.subscription) {
-      const sub = await stripeGet(`subscriptions/${inv.subscription}`, env.STRIPE_SECRET_KEY);
+    // API 2025-09-30.clover moved invoice.subscription / subscription_details under invoice.parent.subscription_details.
+    const subDetails = inv.parent?.subscription_details || inv.subscription_details || {};
+    const subId = (typeof inv.subscription === "string" ? inv.subscription : inv.subscription?.id)
+      || (typeof subDetails.subscription === "string" ? subDetails.subscription : subDetails.subscription?.id) || null;
+    let cart = parseCart(subDetails.metadata?.cart);
+    if (!cart.length && env.STRIPE_SECRET_KEY && subId) {
+      const sub = await stripeGet(`subscriptions/${subId}`, env.STRIPE_SECRET_KEY);
       cart = parseCart(sub?.metadata?.cart);
     }
     if (!cart.length) return new Response("no cart on subscription", { status: 200 });
+    if (inv.tax == null && Array.isArray(inv.total_taxes)) inv.tax = inv.total_taxes.reduce((a, t) => a + (Number(t.amount) || 0), 0);
+    inv.subscription = subId;
     const sh = inv.customer_shipping || {};
     const buyer = { email: (inv.customer_email || "").toLowerCase(), name: sh.name || inv.customer_name, phone: sh.phone || inv.customer_phone, addr: sh.address || inv.customer_address || {} };
     const expedite = expediteFromGap(cart, inv.subtotal);
