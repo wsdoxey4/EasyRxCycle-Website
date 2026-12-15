@@ -121,7 +121,7 @@ export default function OrderConfirmed() {
         <div className="oc-manifest">
           <div className="oc-manifest-label">⚠ Required for your controlled-substance kit</div>
           <div className="oc-manifest-title">Complete your DEA Drug Inventory Manifest</div>
-          <p>Your order includes a controlled-substance kit, so you must include a completed drug-inventory manifest in the box: open it,{manifestUrl ? "" : " make your own copy,"} fill in your company / DEA# / State, list each drug (name, strength, NDC, package size), print it, and enclose it.</p>
+          <p>Your order includes a controlled-substance kit, so you must include a completed drug-inventory manifest in the box: open it,{manifestUrl ? "" : " make your own copy,"} fill in your company / DEA# / State, list each drug {manifestUrl ? "(pick it from the list or type the NDC, then the total quantity)" : "(name, strength, NDC, package size)"}, print it, and enclose it.</p>
           <a className="btn btn-primary oc-manifest-btn" href={manifestUrl || MANIFEST_URL} target="_blank" rel="noopener noreferrer">Open the DEA manifest →</a>
         </div>
       )}
