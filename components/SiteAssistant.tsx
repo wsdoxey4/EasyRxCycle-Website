@@ -87,6 +87,9 @@ export default function SiteAssistant() {
     const pv = read<string | null>(ss, PREVIEW_KEY, null);
     setPreview(pv);
     // On EVERY page (checkout included), keep the visitor's group on their GA4 hits so purchases are credited to it.
+    // 2026-12-14: test won (+53% revenue per desktop visit) — every desktop visitor now gets the assistant.
+    // Former "off" visitors are moved to "on" so their GA4 group matches what they see.
+    if (read<string | null>(ls, ARM_KEY, null) === "off") write(ls, ARM_KEY, "on");
     const known = read<"on" | "off" | null>(ls, ARM_KEY, null);
     if (pv) setUserProps({ assistant_arm: "preview" });
     else if (known === "on" || known === "off") setUserProps({ assistant_arm: known, ...(read<boolean>(ls, CHATTED_KEY, false) ? { assistant_chatted: "yes" } : {}) });
@@ -95,7 +98,7 @@ export default function SiteAssistant() {
     if (!desktop || !pageOk || (!LIVE && !pv)) { setEligible(false); return; }
     let a = read<"on" | "off" | null>(ls, ARM_KEY, null);
     if (pv) a = "on";
-    else if (a !== "on" && a !== "off") { a = Math.random() < 0.5 ? "on" : "off"; write(ls, ARM_KEY, a); setUserProps({ assistant_arm: a }); }
+    else if (a !== "on") { a = "on"; write(ls, ARM_KEY, a); setUserProps({ assistant_arm: a }); }
     vid.current = read<string>(ls, VID_KEY, "") || crypto.randomUUID();
     write(ls, VID_KEY, vid.current);
     setArm(a);
