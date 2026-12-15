@@ -18,7 +18,7 @@ type Summary = {
   shipTo?: { line1: string; line2: string; city: string; state: string; postal: string };
   cart?: { s?: string; name?: string; q: number; c: number }[];
   subtotal?: number | null; tax?: number | null; shipping?: number | null; discount?: number | null; total?: number | null;
-  isSubscription?: boolean; controlled?: boolean;
+  isSubscription?: boolean; controlled?: boolean; manifestUrl?: string | null;
 };
 
 export default function OrderConfirmed() {
@@ -53,6 +53,13 @@ export default function OrderConfirmed() {
         const r = await fetch(`/api/order-summary?session_id=${encodeURIComponent(sid)}`);
         const j = await r.json();
         if (j && j.ok) setSum(j);
+        setLoading(false);
+        // A controlled order's own manifest sheet is made by the webhook and can land a few seconds after the redirect.
+        for (let i = 0; j && j.ok && j.controlled && !j.manifestUrl && i < 8; i++) {
+          await new Promise((res) => setTimeout(res, 3000));
+          const k = await fetch(`/api/order-summary?session_id=${encodeURIComponent(sid)}`).then((x) => x.json()).catch(() => null);
+          if (k && k.ok && k.manifestUrl) { setSum(k); break; }
+        }
       } catch {}
       setLoading(false);
     })();
@@ -62,6 +69,7 @@ export default function OrderConfirmed() {
   if (!sum || !sum.ok) return null; // page still shows the generic thank-you copy
 
   const cart = sum.cart || [];
+  const manifestUrl = sum.manifestUrl || null;
   const ship = sum.shipTo;
   const shipStr = ship && (ship.line1 || ship.city)
     ? [ship.line1, ship.line2, [ship.city, ship.state, ship.postal].filter(Boolean).join(", ")].filter(Boolean)
@@ -113,8 +121,12 @@ export default function OrderConfirmed() {
         <div className="oc-manifest">
           <div className="oc-manifest-label">⚠ Required for your controlled-substance kit</div>
           <div className="oc-manifest-title">Complete your DEA Drug Inventory Manifest</div>
-          <p>Your order includes a controlled-substance kit, so you must include a completed drug-inventory manifest in the box: open it, make your own copy, fill in your company / DEA# / State, list each drug (name, strength, NDC, package size), print it, and enclose it.</p>
-          <a className="btn btn-primary oc-manifest-btn" href={MANIFEST_URL} target="_blank" rel="noopener noreferrer">Open the DEA manifest →</a>
+          {manifestUrl ? (
+            <p>Your order includes a controlled-substance kit, so you must include a completed drug-inventory manifest in the box. We made one just for this order, so there is no copy to make: check your company / DEA# / State, list each drug (name, strength, NDC, package size), print it, and enclose it. We can see what you enter.</p>
+          ) : (
+            <p>Your order includes a controlled-substance kit, so you must include a completed drug-inventory manifest in the box: open it, make your own copy, fill in your company / DEA# / State, list each drug (name, strength, NDC, package size), print it, and enclose it.</p>
+          )}
+          <a className="btn btn-primary oc-manifest-btn" href={manifestUrl || MANIFEST_URL} target="_blank" rel="noopener noreferrer">{manifestUrl ? "Open your order\u2019s manifest →" : "Open the DEA manifest →"}</a>
         </div>
       )}
 

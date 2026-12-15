@@ -30,6 +30,14 @@ export async function onRequestGet({ request, env }) {
     const cd = s.customer_details || {};
     const ship = s.shipping_details?.address || s.collected_information?.shipping_details?.address || cd.address || {};
     const controlled = Boolean(s.metadata?.dea_manifest_required);
+    // This order's own DEA manifest sheet (created by the webhook → portal manifest-sheet). May lag the redirect by a few seconds.
+    let manifestUrl = null;
+    if (controlled && paid && env.PORTAL_SUPABASE_SERVICE_KEY) {
+      const base = env.PORTAL_SUPABASE_URL || "https://vaqcgzjgcdbqzhtxclyx.supabase.co";
+      const k = env.PORTAL_SUPABASE_SERVICE_KEY;
+      const rows = await fetch(`${base}/rest/v1/orders?ext_ref=eq.${encodeURIComponent(s.id)}&stream=eq.controlled&manifest_sheet_url=not.is.null&select=manifest_sheet_url&limit=1`, { headers: { apikey: k, Authorization: `Bearer ${k}` } }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+      manifestUrl = (Array.isArray(rows) && rows[0]?.manifest_sheet_url) || null;
+    }
 
     return json({
       ok: true,
@@ -47,6 +55,7 @@ export async function onRequestGet({ request, env }) {
       total: s.amount_total ?? null,
       isSubscription: s.mode === "subscription",
       controlled,
+      manifestUrl,
     });
   } catch {
     return json({ ok: false, error: "lookup failed" }, 200);
