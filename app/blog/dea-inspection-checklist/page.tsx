@@ -6,13 +6,24 @@ import Reveal from "@/components/Reveal";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import RelatedPosts from "@/components/RelatedPosts";
 import { SITE, abs } from "@/lib/site";
-import { fromPrice, money } from "@/lib/shop";
+import { fromPrice, money, BY_SKU } from "@/lib/shop";
 
 // Every price on this page is read from the shop catalog (lib/shop.ts) so it can never drift.
 const CTL_FROM = money(fromPrice("controlled"));
 const PHARMA_FROM = money(fromPrice("pharma"));
 const SHARPS_FROM = money(fromPrice("sharps"));
 const BIO_FROM = money(fromPrice("biohazard"));
+
+// In-article buy box: one-click add-to-cart links (shop ?cart=SKU:qty), prices read from the catalog.
+const P = (sku: string) => money(BY_SKU[sku].cents);
+const buy = (kit: string, eye: string, name: string, line: string, opts: [string, string][], href: string) =>
+  `<div class="kitcta kitcta-top" style="margin:26px 0"><div class="kitcta-txt"><span class="kitcta-eye">${eye}</span><b>${name}</b><p>${line}</p></div>` +
+  `<div class="kitcta-act" style="display:flex;flex-direction:column;gap:8px;align-items:stretch">` +
+  opts.map(([sku, label]) => `<a class="btn btn-primary" href="/shop/?cart=${sku}:1" data-cta="inline_add_to_cart" data-kit="${kit}">${label} &middot; ${P(sku)}</a>`).join("") +
+  `<a href="${href}" data-cta="inline_see_sizes" data-kit="${kit}" style="text-align:center;font-size:14px">See all sizes &rarr;</a></div></div>`;
+const BUY_CTL = buy("controlled", "Ready to clear it out?", "Controlled Substance Mail-Back Kit", "Schedules I&ndash;V. Pack it, ship it back prepaid. We do all of the DEA paperwork and send a Certificate of Destruction.", [["ERX-CTL-C05-EA", "Add 5-item kit"], ["ERX-CTL-C10-EA", "Add 20-item kit"]], "/shop/controlled-substance-mail-back-kit/");
+const BUY_PHARMA = buy("pharma", "Ready to ship it out?", "Pharmaceutical Waste Mail-Back Kit", "Expired and unused non-controlled medications. Prepaid both ways, incinerated, Certificate of Destruction.", [["ERX-PHW-02G-EA", "Add 2-gallon kit"], ["ERX-PHW-08G-EA", "Add 8-gallon kit"]], "/shop/pharmaceutical-waste-mail-back-kit/");
+const BUY_SHARPS = buy("sharps", "Get a sharps container that mails back", "Sharps Mail-Back Kit", "FDA-cleared container with a prepaid return label. Fill it, seal it, ship it. Certificate of Destruction.", [["ERX-SHP-01QT-EA", "Add 1-quart kit"], ["ERX-SHP-02G-EA", "Add 2-gallon kit"]], "/shop/sharps-mail-back-kit/");
 
 const PATH = "/blog/dea-inspection-checklist";
 const TITLE = "DEA Inspection Checklist for Practices and Clinics (2026)";
@@ -98,6 +109,7 @@ const BODY = `<div class="tocbox"><h4>In this guide</h4><ol><li><a href="#regist
 <h2 id="expired">Expired controlled substances</h2>
 <p>Expired vials and partial bottles are the easiest finding to prevent. They count against your inventory until they&rsquo;re destroyed, they invite questions, and they&rsquo;re often why a count doesn&rsquo;t reconcile.</p>
 <p>Clear them before an inspection, not after. Pack a <a href="/shop/controlled-substance-mail-back-kit/">controlled substance mail-back kit</a> and ship it back with the prepaid label. <strong>We handle all of the DEA paperwork</strong> and send a Certificate of Destruction for your disposal records. Kits start at ${CTL_FROM}.</p>
+${BUY_CTL}
 <h2 id="day">On inspection day</h2>
 <ul>
 <li>Ask for the investigators&rsquo; credentials and the notice of inspection, and have the registrant or a designated person present.</li>
@@ -108,7 +120,7 @@ const BODY = `<div class="tocbox"><h4>In this guide</h4><ol><li><a href="#regist
 `;
 
 export default function Page() {
-  void CTL_FROM; void PHARMA_FROM; void SHARPS_FROM; void BIO_FROM;
+  void CTL_FROM; void PHARMA_FROM; void SHARPS_FROM; void BIO_FROM; void BUY_CTL; void BUY_PHARMA; void BUY_SHARPS;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

@@ -305,7 +305,11 @@ export default function Page() {
               <a className="svc" href="/blog/controlled-substance-inventory-and-recordkeeping/"><h4>Inventory &amp; recordkeeping</h4><p>Biennial inventory, logs, and retention.</p></a>
               <a className="svc" href="/blog/drug-diversion-in-healthcare-prevention-and-disposal/"><h4>Drug diversion</h4><p>Prevention, detection &amp; the disposal blind spot.</p></a>
               <a className="svc" href="/blog/reverse-distribution-for-controlled-substances/"><h4>Controlled-substance returns</h4><p>Reverse distribution for controls.</p></a>
+              <a className="svc" href="/blog/closing-a-practice-controlled-substances/"><h4>Closing or selling a practice</h4><p>What to do with the controlled substances.</p></a>
+              <a className="svc" href="/blog/dea-inspection-checklist/"><h4>DEA inspection checklist</h4><p>Find the gaps before an investigator does.</p></a>
+              <a className="svc" href="/blog/controlled-substance-log-template/"><h4>Controlled substance log</h4><p>Free printable template.</p></a>
             </div>
+            <p style={{ marginTop: "18px", textAlign: "center" }}><a href="/dea-compliance/">See every DEA compliance guide and free template <span className="ar">→</span></a></p>
           </div>
         </section>
 
