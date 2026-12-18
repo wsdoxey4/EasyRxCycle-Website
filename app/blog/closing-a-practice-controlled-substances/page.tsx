@@ -102,6 +102,7 @@ ${BUY_CTL}
 <h2 id="vet">Veterinary and dental notes</h2>
 <p><strong>Veterinary practices:</strong> the controlled substances are often ordered under one veterinarian&rsquo;s registration at the hospital&rsquo;s address. If that veterinarian is leaving, retiring or selling, their stock has to be transferred or destroyed even if the hospital stays open. Euthanasia solutions, ketamine, opioids and benzodiazepines usually make up most of it. See <a href="/blog/dea-registration-changes/">changing the DEA registrant at a clinic</a> and our <a href="/blog/how-to-dispose-of-controlled-drugs-for-veterinary-clinic/">veterinary controlled drug disposal guide</a>.</p>
 <p><strong>Dental and oral surgery practices:</strong> sedation drugs such as midazolam and opioids are the usual controlled stock, plus local anesthetic cartridges, sharps and amalgam. Practices often need a letter or certificate showing the controlled drugs were destroyed. That&rsquo;s what the Certificate of Destruction is for.</p>
+<p>Closing or selling a pharmacy? The steps differ: see <a href="/blog/closing-a-pharmacy/">closing a pharmacy or selling it</a>.</p>
 <h2 id="records">Records after you close</h2>
 <p>Keep controlled substance records for at least two years after closing: inventories, receiving and dispensing records, transfer records, your Certificate of Destruction and the Form 104 confirmation. Keep medical waste shipping records as your state requires. Name the person who will hold them, and tell your state board where they are if it asks.</p>
 `;

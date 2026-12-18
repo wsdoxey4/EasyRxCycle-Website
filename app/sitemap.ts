@@ -562,6 +562,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog/sharps-disposal-by-mail",
     "/blog/dea-registration-renewal",
     "/blog/opening-a-practice-checklist",
+    "/blog/closing-a-pharmacy",
     "/blog/dea-form-104-voluntary-surrender",
     "/blog/closing-a-practice-controlled-substances",
     "/blog/dea-registration-changes",

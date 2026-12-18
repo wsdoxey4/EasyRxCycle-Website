@@ -8,8 +8,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { SITE, abs } from "@/lib/site";
 
 const PATH = "/take-back-day";
-const TITLE = "DEA Take Back Day 2026 (Oct 24) — Disposal for Facilities, Every Day";
-const DESC = "DEA National Prescription Drug Take Back Day is Saturday, October 24, 2026. It's for households — pharmacies, clinics, vets and other DEA registrants can't use it. Easy Rx Cycle gives facilities DEA-compliant mail-back destruction every day, with a Certificate of Destruction.";
+const TITLE = "DEA Take Back Day 2027 (April) — Disposal for Facilities, Every Day";
+const DESC = "The next DEA National Prescription Drug Take Back Day is expected Saturday, April 24, 2027. It's for households — pharmacies, clinics, vets and other DEA registrants can't use it. Easy Rx Cycle gives facilities DEA-compliant mail-back destruction every day, with a Certificate of Destruction.";
 
 export const metadata: Metadata = {
   title: TITLE, description: DESC, alternates: { canonical: PATH },
@@ -17,11 +17,11 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: "When is DEA Take Back Day 2026?", a: "Saturday, October 24, 2026, from 10 a.m. to 2 p.m. local time. It's the DEA's 31st National Prescription Drug Take Back Day, run with more than 4,300 law enforcement partners at more than 4,400 collection sites. The DEA holds it twice a year, in the spring and fall." },
+  { q: "When is the next DEA Take Back Day?", a: "The DEA holds Take Back Day twice a year, on a Saturday in late April and late October, from 10 a.m. to 2 p.m. local time. The spring event has fallen on the last Saturday of April (April 26, 2025 and April 25, 2026), so the next one is expected on Saturday, April 24, 2027. The DEA announces the official date a few weeks ahead at DEATakeBack.com. The most recent, the 31st, was on October 24, 2026, with more than 4,400 collection sites." },
   { q: "Can my pharmacy, clinic or practice use Take Back Day?", a: "No. Take Back Day collects medications from households (the people they were prescribed to). Businesses and DEA registrants — pharmacies, clinics, veterinary practices, dental offices, surgery centers — need to destroy their inventory through a DEA-compliant process such as a reverse distributor or a DEA-registered destruction service." },
   { q: "What can and can't be dropped off at Take Back Day?", a: "Collection sites take tablets, capsules, patches and other prescription medications, plus liquid medications sealed in their original containers. They don't take syringes, other sharps or illicit drugs. Sharps need their own disposal route — for example a sharps mail-back container." },
   { q: "How does Easy Rx Cycle handle facility waste?", a: "Order a prepaid mail-back kit for each waste stream, fill and seal it, and ship it back with the prepaid label. We destroy the contents at our DEA-registered facility and send a Certificate of Destruction for your records. Controlled substances are rendered non-retrievable, and every kit includes a manifest to list what you're returning." },
-  { q: "I'm a household, not a business. What should I do?", a: "Find a collection site at DEATakeBack.com. If you can't make it on October 24, the DEA notes that more than 15,300 pharmacies, hospitals and businesses offer medication disposal year-round." },
+  { q: "I'm a household, not a business. What should I do?", a: "Find a collection site at DEATakeBack.com. If you can't make it on Take Back Day, the DEA notes that more than 15,300 pharmacies, hospitals and businesses offer medication disposal year-round." },
 ];
 
 const jsonLd = {
@@ -48,7 +48,7 @@ export default function Page() {
           <div className="wrap tbd-hero">
            <div>
             <Breadcrumbs items={[{ name: "DEA Take Back Day" }]} />
-            <span className="eyebrow">DEA Take Back Day &middot; Saturday, October 24, 2026</span>
+            <span className="eyebrow">DEA Take Back Day &middot; Next expected Saturday, April 24, 2027</span>
             <h1 className="ph1">Take Back Day comes twice a year. <span style={{ color: "var(--teal)" }}>Compliance is every day.</span></h1>
             <p className="lead" style={{ marginTop: "18px", maxWidth: "62ch" }}>
               DEA National Prescription Drug Take Back Day collects medications from households. Pharmacies, clinics, vets and other DEA registrants
@@ -62,7 +62,7 @@ export default function Page() {
             <p className="hero-callus">Questions? Talk to a specialist &middot; <a href="tel:5019042929">501-904-2929</a></p>
            </div>
             <div className="tbd-hero-media">
-              <div className="tbd-date"><span>Sat</span><b>24</b><span>Oct 2026</span></div>
+              <div className="tbd-date"><span>Next</span><b>Apr</b><span>2027</span></div>
               <img src="/images/products/pharmaceutical.webp" alt="Easy Rx Cycle pharmaceutical waste mail-back kit" width={1200} height={800} className="tbd-jug" />
               <img src="/images/products/controlled.webp" alt="Easy Rx Cycle controlled substance mail-back kit" width={1200} height={800} className="tbd-bag" fetchPriority="high" />
             </div>
@@ -78,7 +78,7 @@ export default function Page() {
             <div className="grid2" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 18, marginTop: 22 }}>
               <div className="svc">
                 <h4 style={{ margin: "0 0 8px" }}>Households</h4>
-                <p style={{ margin: "0 0 10px" }}>Bring unused pills, patches and sealed liquid medications to a local collection site on October 24, 10 a.m.&ndash;2 p.m.</p>
+                <p style={{ margin: "0 0 10px" }}>Bring unused pills, patches and sealed liquid medications to a local collection site on Take Back Day, 10 a.m.&ndash;2 p.m.</p>
                 <p style={{ margin: 0 }}>Find a site at <a href="https://www.deatakeback.com/" target="_blank" rel="noopener" style={{ color: "var(--teal)", fontWeight: 600 }}>DEATakeBack.com</a>.</p>
               </div>
               <div className="svc">
@@ -150,7 +150,7 @@ export default function Page() {
           <div className="wrap">
             <div className="finalcta">
               <div>
-                <h2>Compliant every day, not just October 24.</h2>
+                <h2>Compliant every day, not just twice a year.</h2>
                 <p>Tell us what your facility generates and we&rsquo;ll set you up with the right kits &mdash; or a program for every location.</p>
                 <div style={{ marginTop: "14px", fontFamily: "Poppins", fontWeight: 600 }}>Talk to a specialist · 501-904-2929</div>
               </div>

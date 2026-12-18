@@ -28,6 +28,7 @@ const GROUPS: { id: string; h: string; lead: string; cards: Card[] }[] = [
     { href: "/blog/dea-registration-changes/", t: "DEA registration changes", d: "Moving, a new owner, or a new veterinarian or physician taking over." },
     { href: "/blog/dea-registration-renewal/", t: "DEA registration renewal", d: "Deadlines, fees, the training attestation, and what happens if it lapses." },
     { href: "/blog/opening-a-practice-checklist/", t: "Opening a practice checklist", d: "DEA, OSHA and waste setup to finish before your first patient." },
+    { href: "/blog/closing-a-pharmacy/", t: "Closing or selling a pharmacy", d: "The 14-day DEA notice, closing inventory, transfers and record custody." },
   ] },
   { id: "records", h: "Records and inspections", lead: "Most inspection findings at small practices are paperwork gaps. These close them.", cards: [
     { href: "/blog/dea-inspection-checklist/", t: "DEA inspection checklist", d: "What investigators check, and how to find the gaps first." },
