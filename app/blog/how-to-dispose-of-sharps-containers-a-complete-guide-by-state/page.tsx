@@ -11,7 +11,7 @@ import { fromPrice, money } from "@/lib/shop";
 const PATH = "/blog/how-to-dispose-of-sharps-containers-a-complete-guide-by-state";
 const TITLE = "Where to Dispose of Sharps Containers: Every Option, by Situation and State";
 const DESC = "Where a full sharps container can legally go — clinics and businesses, schools, tattoo studios, travel and home users — with the OSHA container rules, mail-back vs. pickup vs. drop-off, and how state rules differ.";
-const REVIEWED = "Oct 29, 2026";
+const REVIEWED = "Dec 18, 2026";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -33,7 +33,7 @@ const faqs = [
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Article", "@id": `${abs(PATH)}#article`, headline: TITLE, description: DESC, author: { "@type": "Person", name: "William Doxey", url: abs("/author/william-doxey") }, publisher: { "@id": `${SITE.url}/#organization` }, datePublished: "2025-06-01", dateModified: "2026-10-29", mainEntityOfPage: abs(PATH), image: abs(SITE.ogImage) },
+    { "@type": "Article", "@id": `${abs(PATH)}#article`, headline: TITLE, description: DESC, author: { "@type": "Person", name: "William Doxey", url: abs("/author/william-doxey") }, publisher: { "@id": `${SITE.url}/#organization` }, datePublished: "2025-06-01", dateModified: "2026-12-18", mainEntityOfPage: abs(PATH), image: abs(SITE.ogImage) },
     { "@type": "FAQPage", "@id": `${abs(PATH)}#faq`, mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ],
 };
@@ -67,7 +67,7 @@ export default function Page() {
                   <table>
                     <thead><tr><th>Who generated it</th><th>Approved destinations</th><th>Not allowed</th></tr></thead>
                     <tbody>
-                      <tr><td><strong>Clinics, pharmacies, dental and veterinary offices</strong></td><td>Licensed medical waste hauler; <a href="/shop/sharps-mail-back-kit/">sharps mail-back program</a></td><td>Trash, recycling, household drop-off sites</td></tr>
+                      <tr><td><strong>Clinics, pharmacies, dental and veterinary offices</strong></td><td>Licensed medical waste hauler; <a href="/blog/sharps-disposal-by-mail/">sharps mail-back program</a></td><td>Trash, recycling, household drop-off sites</td></tr>
                       <tr><td><strong>Hospitals, surgery centers, labs</strong></td><td>Scheduled hauler pickup (often paired with mail-back for satellite sites)</td><td>Trash, mixing with red-bag waste</td></tr>
                       <tr><td><strong>Schools and colleges</strong></td><td>Hauler or mail-back, managed by the nurse or health office</td><td>Classroom trash, student take-home</td></tr>
                       <tr><td><strong>Tattoo, piercing and body art studios</strong></td><td>Hauler or mail-back, with records kept for the state or county inspector</td><td>Trash, home disposal by artists</td></tr>
@@ -145,6 +145,7 @@ export default function Page() {
 
                 <h2 id="kit" dangerouslySetInnerHTML={{ __html: "Sharps mail-back kits" }} />
                 <p dangerouslySetInnerHTML={{ __html: "For clinics, pharmacies and people who inject at home, our <a href=\"/shop/sharps-mail-back-kit/\">Sharps Mail-Back Kit</a> is the simplest of the three routes and works in all 50 states, priced from " + money(fromPrice("sharps")) + " for the smallest size. Each kit includes an FDA-cleared container, a prepaid return label and instructions. Fill it, seal it, ship it back, and we send a Certificate of Destruction. No contract." }} />
+                <p>New to mail-back? Read <a href="/blog/sharps-disposal-by-mail/">how sharps disposal by mail works</a>: what goes in, USPS rules, sizes and costs.</p>
                 <h2 id="settings">Disposal by setting</h2>
                 <h3>Clinics, pharmacies, dental and veterinary offices</h3>
                 <p>
