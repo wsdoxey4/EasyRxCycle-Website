@@ -563,6 +563,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog/dea-registration-renewal",
     "/blog/opening-a-practice-checklist",
     "/blog/closing-a-pharmacy",
+    "/blog/veterinary-waste-disposal",
     "/blog/dea-form-104-voluntary-surrender",
     "/blog/closing-a-practice-controlled-substances",
     "/blog/dea-registration-changes",

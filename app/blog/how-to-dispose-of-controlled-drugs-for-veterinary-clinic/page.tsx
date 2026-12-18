@@ -123,6 +123,7 @@ export default function Page() {
             </div>
             <p dangerouslySetInnerHTML={{ __html: "Most single-location clinics are fine with mail-back. Not sure? Call 501-904-2929 with your rough inventory and we&rsquo;ll tell you which fits." }} />
 
+            <p>For sharps, biohazard, expired medications, chemo and carcasses too, see our <a href="/blog/veterinary-waste-disposal/">complete veterinary waste disposal guide</a>.</p>
             <h2 id="euthanasia" dangerouslySetInnerHTML={{ __html: "Euthanasia solution (pentobarbital) disposal FAQ" }} />
             <h3 dangerouslySetInnerHTML={{ __html: "What schedule is euthanasia solution?" }} />
             <p dangerouslySetInnerHTML={{ __html: "Pentobarbital is Schedule II (<a href=\"https://www.law.cornell.edu/cfr/text/21/1308.12\" target=\"_blank\" rel=\"noopener\">21 CFR 1308.12</a>). Products that combine pentobarbital with a non-controlled active ingredient, such as pentobarbital with phenytoin, are Schedule III (<a href=\"https://www.law.cornell.edu/cfr/text/21/1308.13\" target=\"_blank\" rel=\"noopener\">21 CFR 1308.13(c)</a>). The schedule on your label decides whether the transfer needs a Form 222." }} />
