@@ -34,6 +34,7 @@ const GROUPS: { id: string; h: string; lead: string; cards: Card[] }[] = [
     { href: "/blog/controlled-substance-inventory-and-recordkeeping/", t: "Inventory and recordkeeping", d: "What records to keep, how, and for how long." },
     { href: "/blog/medication-destruction-record/", t: "Medication destruction record", d: "Free template for clinics, long-term care and hospice." },
     { href: "/blog/dea-form-106/", t: "DEA Form 106", d: "Reporting theft or significant loss." },
+    { href: "/resources/certificate-of-destruction/", t: "Certificate of Destruction", d: "What it must include, how long to keep it, samples." },
   ] },
   { id: "destruction", h: "Destroying controlled substances", lead: "Expired and unwanted controlled substances go to a DEA-registered reverse distributor. We handle all of the DEA paperwork.", cards: [
     { href: "/blog/how-to-properly-destroy-controlled-drugs-dea-forms-222-41-and-cod-explained/", t: "How controlled drugs are destroyed", d: "Forms 222 and 41 and the Certificate of Destruction, explained." },
@@ -49,6 +50,7 @@ const TEMPLATES: Card[] = [
   { href: "/downloads/controlled-substance-log-template.pdf", t: "Controlled substance log (PDF)", d: "Perpetual log with running balance." },
   { href: "/downloads/dea-biennial-inventory-form.pdf", t: "Biennial inventory form (PDF)", d: "Schedule II and III to V sheets." },
   { href: "/downloads/medication-destruction-record-template.pdf", t: "Medication destruction record (PDF)", d: "Two-signature record with tracking." },
+  { href: "/downloads/dea-form-106-theft-loss-worksheet.pdf", t: "DEA Form 106 prep worksheet (PDF)", d: "Theft or loss details before filing." },
   { href: "/downloads/dea-form-41-prep-checklist.pdf", t: "DEA Form 41 prep checklist (PDF)", d: "What to gather before destruction." },
 ];
 

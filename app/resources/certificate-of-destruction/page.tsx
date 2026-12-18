@@ -6,37 +6,68 @@ import Reveal from "@/components/Reveal";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ServiceStates from "@/components/ServiceStates";
 import { SITE, abs } from "@/lib/site";
+import { fromPrice, money, BY_SKU } from "@/lib/shop";
+
+// Rebuilt 2026-12-18 as a full guide (was ~300 words, ranking ~58). Prices read from the catalog.
+const CTL_FROM = money(fromPrice("controlled"));
+const PHARMA_FROM = money(fromPrice("pharma"));
+const SHARPS_FROM = money(fromPrice("sharps"));
+const P = (sku: string) => money(BY_SKU[sku].cents);
 
 const PATH = "/resources/certificate-of-destruction";
-const TITLE = "Certificate of Destruction Explained | Proof of Drug Destruction";
-const DESC = "What a Certificate of Destruction is, what it must include, and why it's your proof of compliant destruction for controlled substances, pharmaceuticals, and medical waste. Easy Rx Cycle issues one on every order.";
+const TITLE = "Certificate of Destruction: What It Is, What It Must Include (+ Sample)";
+const DESC = "What a Certificate of Destruction (COD) is, what it must include, who can issue one, how long to keep it, and how it differs from DEA Form 41 and a waste manifest. See a sample COD for controlled substances, medications and medical waste.";
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESC,
-  alternates: { canonical: PATH },
-  openGraph: { type: "website", title: `${TITLE} — ${SITE.name}`, description: DESC, url: abs(PATH), images: [{ url: SITE.ogImage }] },
+  title: TITLE, description: DESC, alternates: { canonical: PATH },
+  openGraph: { type: "article", title: TITLE, description: DESC, url: abs(PATH), images: [{ url: abs("/images/training/forms/cod-controlled.jpg") }] },
 };
 
 const faqs = [
-  { q: "What is a Certificate of Destruction?", a: "A Certificate of Destruction (COD) is a formal document confirming that specified material \u2014 such as controlled substances, pharmaceuticals, or medical waste \u2014 was destroyed. It records what was destroyed, how, when, where, and by whom, serving as your proof of compliant disposal." },
-  { q: "What should a Certificate of Destruction include?", a: "A defensible COD identifies the generator/customer, describes the material and quantity, states the destruction method, the date and place of destruction, the facility and its authority, and a reference or tracking number tying it to your shipment." },
-  { q: "Why do I need a Certificate of Destruction?", a: "It\u2019s your evidence of compliant disposal. In a DEA, EPA, or state inspection \u2014 or an internal audit \u2014 the COD proves your expired and controlled inventory was destroyed properly rather than diverted or dumped." },
-  { q: "Do you provide a COD for controlled substances?", a: "Yes. Controlled substances are rendered non-retrievable and documented with a Certificate of Destruction, paired with DEA Form 41 records, so your controlled-substance disposal is fully documented." },
-  { q: "Do I get a Certificate of Destruction on every order?", a: "Yes. Easy Rx Cycle issues a Certificate of Destruction on every order \u2014 mail-back kits, pickups, reverse distribution, and controlled destruction alike \u2014 and archives it to your account." }
+  { q: "What is a Certificate of Destruction?", a: "A Certificate of Destruction (COD) is a document issued by the company that destroyed your material. It records what was destroyed, how much, how, when, where and by whom, and it's your proof that the material was disposed of properly." },
+  { q: "What should a Certificate of Destruction include?", a: "Your facility's name, a certificate or reference number, a description and quantity of what was destroyed, the destruction method, the date and location, the destruction company and its authority (such as DEA registration for controlled substances), and a signature." },
+  { q: "Can I make my own Certificate of Destruction from a template?", a: "Not for drugs or medical waste. A COD is proof that a third party received and destroyed the material, so it has to come from the company that destroyed it. A form you fill out yourself doesn't prove anything to an inspector." },
+  { q: "How long should I keep a Certificate of Destruction?", a: "Keep it with the related records. For controlled substances, DEA requires records for at least two years. EPA requires hazardous waste manifests for at least three years. Many facilities keep CODs longer, and some states require it." },
+  { q: "Is a Certificate of Destruction the same as DEA Form 41?", a: "No. DEA Form 41 is the DEA record of controlled substance destruction, completed by the registrant that destroys them. A COD is the destruction company's certificate to you. For controlled substances you want both, and when you use Easy Rx Cycle we handle the DEA paperwork." },
+  { q: "Do I get a Certificate of Destruction with every order?", a: "Yes. Every Easy Rx Cycle order, for every waste stream, comes with a Certificate of Destruction." },
 ];
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Service", "@id": `${abs(PATH)}#service`, name: "Certificate of Destruction", serviceType: "Proof of destruction documentation", description: DESC, provider: { "@id": `${SITE.url}/#organization` }, areaServed: { "@type": "Country", name: "United States" }, url: abs(PATH) },
+    { "@type": "Article", "@id": `${abs(PATH)}#article`, headline: TITLE, description: DESC, author: { "@type": "Person", name: "William Doxey", url: abs("/author/william-doxey") }, publisher: { "@id": `${SITE.url}/#organization` }, datePublished: "2026-08-01", dateModified: "2026-12-18", mainEntityOfPage: abs(PATH), image: abs("/images/training/forms/cod-controlled.jpg") },
     { "@type": "FAQPage", "@id": `${abs(PATH)}#faq`, mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ],
 };
 
-const check = (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12l4.5 4.5L19 7" stroke="#33C089" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-);
+const H = (s: string) => ({ __html: s });
+const SAMPLES: [string, string][] = [
+  ["cod-controlled", "Controlled substances"], ["cod-pharmaceutical", "Pharmaceutical waste"], ["cod-sharps", "Sharps"],
+  ["cod-biohazard", "Biohazard"], ["cod-rcra", "RCRA hazardous"], ["cod-trace-chemo", "Trace chemo"],
+];
+
+function BuyBox() {
+  const opts: [string, string, string][] = [
+    ["ERX-CTL-C05-EA", "Controlled kit, 5 items", "controlled"],
+    ["ERX-PHW-02G-EA", "Pharmaceutical kit, 2 gallon", "pharma"],
+    ["ERX-SHP-01QT-EA", "Sharps kit, 1 quart", "sharps"],
+  ];
+  return (
+    <div className="kitcta kitcta-top" style={{ margin: "26px 0" }}>
+      <div className="kitcta-txt">
+        <span className="kitcta-eye">Get a Certificate of Destruction</span>
+        <b>Order a kit. The COD comes with it.</b>
+        <p>Pack it, ship it back prepaid, and we email your Certificate of Destruction. For controlled substances we handle all of the DEA paperwork.</p>
+      </div>
+      <div className="kitcta-act" style={{ display: "flex", flexDirection: "column", gap: "8px", alignItems: "stretch" }}>
+        {opts.map(([sku, label, kit]) => (
+          <a key={sku} className="btn btn-primary" href={`/shop/?cart=${sku}:1`} data-cta="inline_add_to_cart" data-kit={kit}>{label} &middot; {P(sku)}</a>
+        ))}
+        <a href="/shop/" data-cta="inline_see_sizes" style={{ textAlign: "center", fontSize: "14px" }}>See all kits &rarr;</a>
+      </div>
+    </div>
+  );
+}
 
 export default function Page() {
   return (
@@ -44,112 +75,115 @@ export default function Page() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
       <main id="main">
-        <section className="subhero">
-          <div className="wrap">
-            <Breadcrumbs items={[{ name: "Resources", href: "/resources/" }, { name: "Certificate of Destruction" }]} />
-            <span className="eyebrow">Compliance guide · proof of destruction</span>
-            <h1 className="ph1" dangerouslySetInnerHTML={{ __html: "The Certificate of Destruction, <span style=\"color:var(--teal)\">and why it protects you.</span>" }} />
-            <p className="lead" style={{ marginTop: "18px", maxWidth: "62ch" }} dangerouslySetInnerHTML={{ __html: "A Certificate of Destruction (COD) is your documented proof that regulated material was actually destroyed &mdash; the record an auditor, the DEA, or the EPA asks for. Here&rsquo;s what it should contain, when you need one, and why we issue one on every order." }} />
-            <div className="cta" style={{ display: "flex", gap: "13px", marginTop: "28px", flexWrap: "wrap" }}>
-              <a className="btn btn-primary" href="/#quote">Get a quote <span className="ar">→</span></a>
-              <a className="btn btn-ghost" href="tel:5019042929">Talk to a specialist</a>
-            </div>
+        <section className="sec" style={{ paddingTop: "clamp(30px,4vw,52px)", paddingBottom: "0" }}>
+          <div className="blogwrap">
+            <article className="article">
+              <Breadcrumbs items={[{ name: "Resources", href: "/resources/" }, { name: "Certificate of Destruction" }]} />
+              <span className="eyebrow">Proof of Destruction</span>
+              <h1 className="ph1">Certificate of Destruction: What It Is and What It Must Include</h1>
+              <p className="article-lead">A Certificate of Destruction (COD) is the document that proves your expired drugs, controlled substances or medical waste were actually destroyed. It&rsquo;s what an inspector, auditor or surveyor asks for. Here&rsquo;s what a real one includes, who can issue it, how long to keep it, and a sample.</p>
+
+              <KitCTA cat="controlled" />
+              <div className="prose">
+                <div className="tocbox">
+                  <h4>In this guide</h4>
+                  <ol>
+                    <li><a href="#what">What a Certificate of Destruction is</a></li>
+                    <li><a href="#includes">What it must include</a></li>
+                    <li><a href="#sample">Sample certificates</a></li>
+                    <li><a href="#template">Looking for a template?</a></li>
+                    <li><a href="#vs">COD vs. DEA Form 41 vs. manifest</a></li>
+                    <li><a href="#keep">How long to keep it</a></li>
+                    <li><a href="#get">How to get one</a></li>
+                  </ol>
+                </div>
+
+                <h2 id="what">What a Certificate of Destruction is</h2>
+                <p>A Certificate of Destruction is issued by the company that destroyed your material, after it&rsquo;s destroyed. It ties a specific shipment from your facility to a specific destruction event, so you can show where the material went and that it can&rsquo;t come back.</p>
+                <p>CODs are used in several industries. Shredding companies issue them for documents and hard drives, and some states use the term for scrapped vehicle titles. This guide covers the healthcare kind: <strong>controlled substances, expired and unused medications, hazardous drugs, sharps and medical waste.</strong></p>
+                <p>For those, a COD matters because the material is regulated. Expired controlled substances that leave your safe without proof of destruction look like diversion. Medications thrown in the trash or poured down a drain can be an environmental violation. The COD is how you show neither happened.</p>
+
+                <h2 id="includes">What it must include</h2>
+                <p>A defensible Certificate of Destruction identifies, at minimum:</p>
+                <ul>
+                  <li><strong>Your facility:</strong> name and address, and for controlled substances your DEA registration number.</li>
+                  <li><strong>A unique certificate or reference number</strong> that ties it to your shipment.</li>
+                  <li><strong>What was destroyed:</strong> a description and quantity. For controlled substances, each drug itemized with strength, form, NDC and quantity.</li>
+                  <li><strong>How it was destroyed:</strong> the method, such as incineration to a non-retrievable state.</li>
+                  <li><strong>When and where:</strong> the destruction date and location.</li>
+                  <li><strong>Who:</strong> the destruction company, its authority (DEA registration for controlled substances), the witnesses where required, and an authorized signature.</li>
+                </ul>
+                <p>If a certificate just says &ldquo;materials destroyed&rdquo; with no quantity, method or date, it won&rsquo;t hold up well in an inspection.</p>
+
+                <h2 id="sample">Sample certificates</h2>
+                <p dangerouslySetInnerHTML={H("These are sample Certificates of Destruction like the ones we issue on every order, one for each waste stream. You can also <a href=\"/resources/sample-certificate-of-destruction/\">download a sample COD as a PDF</a>.")} />
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: "14px", margin: "18px 0" }}>
+                  {SAMPLES.map(([f, label]) => (
+                    <a key={f} href={`/images/training/forms/${f}.jpg`} target="_blank" rel="noopener" style={{ textDecoration: "none" }}>
+                      <img src={`/images/training/forms/${f}.jpg`} alt={`Sample Certificate of Destruction: ${label}`} width={850} height={1100} loading="lazy" style={{ width: "100%", height: "auto", border: "1px solid var(--line, #dfe7e8)", borderRadius: "8px" }} />
+                      <span style={{ display: "block", fontSize: "14px", marginTop: "6px", textAlign: "center" }}>{label}</span>
+                    </a>
+                  ))}
+                </div>
+
+                <h2 id="template">Looking for a certificate of destruction template?</h2>
+                <p>For drugs and medical waste, a template you fill out yourself isn&rsquo;t a Certificate of Destruction. The whole point of a COD is that a third party received the material and destroyed it. Only the company that did the destruction can issue one.</p>
+                <p dangerouslySetInnerHTML={H("What you <em>can</em> keep yourself is the record of what left your shelf before it shipped. Our free <a href=\"/blog/medication-destruction-record/\">medication destruction record</a> and <a href=\"/blog/controlled-substance-log-template/\">controlled substance log</a> templates do that, and the COD closes the loop when it arrives.")} />
+
+                <BuyBox />
+
+                <h2 id="vs">COD vs. DEA Form 41 vs. manifest</h2>
+                <div style={{ overflowX: "auto" }}>
+                  <table>
+                    <thead><tr><th>Document</th><th>What it is</th><th>Who issues it</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>Certificate of Destruction</strong></td><td>Proof your material was destroyed: what, how much, how, when</td><td>The destruction company, to you</td></tr>
+                      <tr><td><a href="/blog/dea-form-41-requirements-and-pdf/"><strong>DEA Form 41</strong></a></td><td>The DEA record of controlled substance destruction</td><td>The registrant that destroys the controlled substances</td></tr>
+                      <tr><td><strong>Waste manifest / shipping papers</strong></td><td>Tracks waste from your facility to the treatment site</td><td>Prepared for each shipment of regulated or hazardous waste</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>For controlled substances you want the COD and the DEA destruction record. When you ship them to Easy Rx Cycle, <strong>we handle all of the DEA paperwork</strong>, and you get the COD for your files.</p>
+
+                <h2 id="keep">How long to keep it</h2>
+                <ul>
+                  <li><strong>Controlled substances:</strong> at least two years under DEA rules, with your other controlled substance records.</li>
+                  <li><strong>RCRA hazardous pharmaceutical waste:</strong> manifests at least three years under EPA rules.</li>
+                  <li><strong>Medical waste:</strong> as your state requires. Many states set three years.</li>
+                </ul>
+                <p dangerouslySetInnerHTML={H("Many facilities keep CODs longer, in one folder per year. Every Easy Rx Cycle COD is also kept on file, so you can ask for a copy any time. It&rsquo;s one of the first things to have ready for a <a href=\"/blog/dea-inspection-checklist/\">DEA inspection</a>.")} />
+
+                <h2 id="get">How to get one</h2>
+                <ol>
+                  <li><strong>Order the kit</strong> for what you need to get rid of: <a href="/shop/controlled-substance-mail-back-kit/">controlled substances</a> (from {CTL_FROM}), <a href="/shop/pharmaceutical-waste-mail-back-kit/">non-controlled medications</a> (from {PHARMA_FROM}) or <a href="/shop/sharps-mail-back-kit/">sharps</a> (from {SHARPS_FROM}).</li>
+                  <li><strong>Pack it and ship it back</strong> with the prepaid label.</li>
+                  <li><strong>We destroy it</strong> and email your Certificate of Destruction. For controlled substances, we handle all of the DEA paperwork.</li>
+                </ol>
+                <p dangerouslySetInnerHTML={H("Larger clean-outs, multiple sites or pickups: <a href=\"/get-a-quote/\">get a same-day quote</a>.")} />
+
+                <KitCTA cat="controlled" place="end" />
+                <div className="postcta">
+                  <h3>A Certificate of Destruction on every order.</h3>
+                  <p>{`Controlled substance kits from ${CTL_FROM}, medications from ${PHARMA_FROM}, sharps from ${SHARPS_FROM}. Prepaid both ways, no contract.`}</p>
+                  <div className="b">
+                    <a className="btn btn-primary" href="/shop/">Shop all kits <span className="ar">→</span></a>
+                    <a className="btn btn-outline-w" href="/get-a-quote/">Get a quote</a>
+                  </div>
+                </div>
+
+                <div className="postfaq">
+                  <h2>Frequently asked questions</h2>
+                  <div className="faq" style={{ marginTop: "18px" }}>
+                    {faqs.map((f) => (<details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>))}
+                  </div>
+                </div>
+                <p style={{ fontSize: "14px", color: "var(--slate)" }}>This guide is general information, not legal advice. Federal and state recordkeeping rules change; check the current rules for your situation.</p>
+              </div>
+            </article>
           </div>
         </section>
-        <section className="sec" style={{ paddingTop: "clamp(24px,3vw,36px)", paddingBottom: "0" }}>
-          <div className="wrap" style={{ maxWidth: "900px" }}><KitCTA cat="controlled" /></div>
-        </section>
-
-        <section className="sec" style={{ paddingTop: "clamp(48px,6vw,80px)" }}>
-          <div className="wrap">
-            <div className="shead"><span className="eyebrow">What&rsquo;s on a COD</span><h2 dangerouslySetInnerHTML={{ __html: "What a real Certificate of Destruction includes." }} /><p className="lead" dangerouslySetInnerHTML={{ __html: "Not all &lsquo;certificates&rsquo; are equal. A defensible COD documents the specifics." }} /></div>
-            <ul className="covers">
-              {["Generator / customer identification", "Description &amp; quantity of material", "Destruction method used", "Date &amp; place of destruction", "Destruction facility &amp; authority", "Reference / tracking number"].map((t) => (
-                <li key={t}>{check}<span dangerouslySetInnerHTML={{ __html: t }} /></li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="sec how" style={{ paddingTop: "clamp(48px,6vw,80px)" }}>
-          <div className="wrap">
-            <div className="shead"><span className="eyebrow">How it works</span><h2>How you get your COD.</h2></div>
-            <div className="flow">
-              <div className="step"><div className="n">1</div><h4>Send it in</h4><p>Mail-back kit or scheduled pickup delivers your material to our process.</p></div>
-              <div className="step"><div className="n">2</div><h4>We destroy it</h4><p>Controlled, pharmaceutical, or medical waste rendered non-retrievable or incinerated as required.</p></div>
-              <div className="step"><div className="n">3</div><h4>COD issued</h4><p>A Certificate of Destruction is generated documenting exactly what was destroyed.</p></div>
-              <div className="step"><div className="n">4</div><h4>Archived to your account</h4><p>Your COD is stored and retrievable any time an audit or inspection asks.</p></div>
-            </div>
-          </div>
-        </section>
-
-        <section className="sec" style={{ paddingTop: "clamp(48px,6vw,80px)" }}>
-          <div className="wrap">
-            <div className="why4">
-              <div className="why"><div className="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2l7 3v6c0 4.4-3 8.3-7 9-4-.7-7-4.6-7-9V5l7-3z" stroke="#005770" strokeWidth="1.7" strokeLinejoin="round" /><path d="M9 12l2 2 4-4" stroke="#33C089" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg></div><h4>Proof of compliance</h4><p>Your COD is the evidence that you disposed of regulated material the right way.</p></div>
-              <div className="why"><div className="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#005770" strokeWidth="1.7" /><path d="M8 9h8M8 13h8" stroke="#8aa6ac" strokeWidth="1.5" strokeLinecap="round" /><path d="M14.5 17l1.6 1.6 3-3.2" stroke="#33C089" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg></div><h4>Every order</h4><p>We issue a Certificate of Destruction on every single order &mdash; not just on request.</p></div>
-              <div className="why"><div className="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#005770" strokeWidth="1.7" /><path d="M3 12h18M12 3c2.6 2.6 2.6 15 0 18M12 3c-2.6 2.6-2.6 15 0 18" stroke="#005770" strokeWidth="1.4" /></svg></div><h4>Controls covered</h4><p>For controlled substances, the COD pairs with DEA Form 41 records.</p></div>
-              <div className="why"><div className="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="#005770" strokeWidth="1.7" /><path d="M8 8h8M8 12h5" stroke="#8aa6ac" strokeWidth="1.5" strokeLinecap="round" /><path d="M13.5 17l1.7 1.7 3.3-3.4" stroke="#33C089" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" /></svg></div><h4>Always retrievable</h4><p>CODs are archived to your account, so you&rsquo;re never scrambling before an audit.</p></div>
-            </div>
-          </div>
-        </section>
-
-        <section className="sec how" style={{ paddingTop: "clamp(48px,6vw,80px)" }}>
-          <div className="wrap">
-            <div className="shead"><span className="eyebrow">Who we serve</span><h2>For anyone who must prove disposal.</h2></div>
-            <div className="pills">
-              <a className="pill" href="/who-we-serve/retail-pharmacy/" key="Retail &amp; chain pharmacies" dangerouslySetInnerHTML={{ __html: "Retail &amp; chain pharmacies" }} />
-              <span className="pill" key="Hospitals &amp; health systems" dangerouslySetInnerHTML={{ __html: "Hospitals &amp; health systems" }} />
-              <a className="pill" href="/who-we-serve/nursing-homes/" key="Long-term care" dangerouslySetInnerHTML={{ __html: "Long-term care" }} />
-              <a className="pill" href="/who-we-serve/physician-offices/" key="Physician offices" dangerouslySetInnerHTML={{ __html: "Physician offices" }} />
-              <a className="pill" href="/who-we-serve/asc/" key="Surgery centers" dangerouslySetInnerHTML={{ __html: "Surgery centers" }} />
-              <a className="pill" href="/who-we-serve/pharma-manufacturers/" key="Manufacturers" dangerouslySetInnerHTML={{ __html: "Manufacturers" }} />
-              <a className="pill" href="/who-we-serve/340b-pharmacy/" key="340B pharmacies" dangerouslySetInnerHTML={{ __html: "340B pharmacies" }} />
-              <a className="pill" href="/who-we-serve/veterinary/" key="Veterinary clinics" dangerouslySetInnerHTML={{ __html: "Veterinary clinics" }} />
-            </div>
-          </div>
-        </section>
-
-        <section className="sec" style={{ paddingTop: "clamp(48px,6vw,80px)" }}>
-          <div className="wrap">
-            <div className="shead"><span className="eyebrow">Learn more</span><h2>Related solutions &amp; guides.</h2></div>
-            <div className="grid8" style={{ gridTemplateColumns: "repeat(3,1fr)" }}>
-              <a className="svc" href="/our-solutions/controlled-substance-destruction/"><h4 dangerouslySetInnerHTML={{ __html: "Controlled substance destruction" }} /><p dangerouslySetInnerHTML={{ __html: "DEA non-retrievable destruction with Form 41." }} /></a>
-              <a className="svc" href="/blog/dea-form-41-requirements-and-pdf/"><h4 dangerouslySetInnerHTML={{ __html: "DEA Form 41 &amp; 222" }} /><p dangerouslySetInnerHTML={{ __html: "The controlled-substance forms, explained." }} /></a>
-              <a className="svc" href="/our-solutions/reverse-distribution/"><h4 dangerouslySetInnerHTML={{ __html: "Reverse distribution" }} /><p dangerouslySetInnerHTML={{ __html: "Destroyed, documented, done." }} /></a>
-            </div>
-          </div>
-        </section>
-
-        <section className="sec how" style={{ paddingTop: "clamp(48px,6vw,80px)" }}>
-          <div className="wrap" style={{ maxWidth: "820px" }}>
-            <div className="shead"><span className="eyebrow">FAQ</span><h2>Certificate of Destruction questions.</h2></div>
-            <div className="faq" style={{ marginTop: "30px" }}>
-              {faqs.map((f) => (<details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>))}
-            </div>
-          </div>
-        </section>
-
         <ServiceStates service="certificate-of-destruction" label="Certificate Of Destruction" />
-
-        <section className="sec" style={{ paddingTop: "0" }}>
-          <div className="wrap">
-            <div className="finalcta">
-              <div>
-                <h2>Never scramble for proof again.</h2>
-                <p>Every Easy Rx Cycle order includes a Certificate of Destruction, archived to your account. Get a quote to start.</p>
-                <div style={{ marginTop: "14px", fontFamily: "Poppins", fontWeight: 600 }}>Talk to a specialist · 501-904-2929</div>
-              </div>
-              <div className="b">
-                <a className="btn btn-onteal" href="/#quote">Get a quote <span className="ar">→</span></a>
-                <a className="btn btn-outline-w" href="/capabilities/">See our credentials</a>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section className="sec" style={{ paddingTop: "clamp(24px,3vw,36px)", paddingBottom: "0" }}>
-          <div className="wrap" style={{ maxWidth: "900px" }}><KitCTA cat="controlled" place="end" /></div>
-        </section>
+        <div style={{ height: "clamp(40px,6vw,72px)" }} />
       </main>
       <Footer />
       <Reveal />

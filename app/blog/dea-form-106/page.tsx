@@ -6,9 +6,12 @@ import Reveal from "@/components/Reveal";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import RelatedPosts from "@/components/RelatedPosts";
 import { SITE, abs } from "@/lib/site";
+import { money, BY_SKU } from "@/lib/shop";
+
+const P = (sku: string) => money(BY_SKU[sku].cents);
 
 const PATH = "/blog/dea-form-106";
-const TITLE = "DEA Form 106: How to Report Theft or Loss of Controlled Substances";
+const TITLE = "DEA Form 106: How to Report Theft or Loss (Online Filing, PDF Worksheet, Deadlines)";
 const DESC = "When a theft or loss of controlled substances must be reported, the one-business-day notice, filing DEA Form 106 online, in-transit losses, what isn't a loss (breakage and spills), and how Form 106 differs from Forms 41 and 222.";
 
 export const metadata: Metadata = {
@@ -22,13 +25,15 @@ const faqs = [
   { q: "What counts as a significant loss?", a: "DEA doesn't set a fixed number. Registrants weigh factors such as the quantity lost relative to the type of business, which drugs were lost, whether the loss can be tied to particular people or activities, any pattern of losses over time, whether the drugs are likely targets for diversion, and local diversion trends. When in doubt, report." },
   { q: "Do I file Form 106 for broken vials or spills?", a: "Generally no. Breakage and spillage aren't a 'loss' when the drug can be accounted for. If the substance can be recovered, it's destroyed and recorded on DEA Form 41. If it can't be recovered, document the circumstances in your inventory records. Check with your DEA field office if you're unsure." },
   { q: "Who reports a shipment lost in transit?", a: "Under 21 CFR 1301.74(c), the supplier (the shipping registrant) is responsible for reporting in-transit losses by the carrier it selected. The receiving registrant should still notify the supplier promptly and keep its own records." },
+  { q: "Is there a DEA Form 106 PDF?", a: "DEA Form 106 is filed electronically through DEA's Diversion Control website, and you can print or save a copy after you submit. To get ready, use our free Form 106 prep worksheet (PDF) to gather the details first." },
+  { q: "What is DEA Form 107?", a: "DEA Form 107 reports the theft or loss of listed chemicals, such as precursor chemicals. Controlled substances are reported on Form 106." },
   { q: "Is Form 106 the same as Form 41 or Form 222?", a: "No. Form 106 reports theft or significant loss. Form 41 records destruction. Form 222 transfers Schedule I and II drugs between registrants." },
 ];
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Article", "@id": `${abs(PATH)}#article`, headline: TITLE, description: DESC, author: { "@type": "Person", name: "William Doxey", url: abs("/author/william-doxey") }, publisher: { "@id": `${SITE.url}/#organization` }, datePublished: "2026-10-30", dateModified: "2026-10-30", mainEntityOfPage: abs(PATH), image: abs(SITE.ogImage) },
+    { "@type": "Article", "@id": `${abs(PATH)}#article`, headline: TITLE, description: DESC, author: { "@type": "Person", name: "William Doxey", url: abs("/author/william-doxey") }, publisher: { "@id": `${SITE.url}/#organization` }, datePublished: "2026-10-30", dateModified: "2026-12-18", mainEntityOfPage: abs(PATH), image: abs(SITE.ogImage) },
     { "@type": "FAQPage", "@id": `${abs(PATH)}#faq`, mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ],
 };
@@ -50,7 +55,7 @@ export default function Page() {
               <div className="byline">
                 <a className="who" href="/author/william-doxey/">William Doxey</a>
                 <span className="dot-sep" />
-                <span>Oct 30, 2026</span>
+                <span>Updated Dec 18, 2026</span>
                 <span className="dot-sep" />
                 <span>6 min read</span>
               </div>
@@ -65,6 +70,7 @@ export default function Page() {
                     <li><a href="#when">When you must report</a></li>
                     <li><a href="#deadlines">The two deadlines</a></li>
                     <li><a href="#how">How to file, step by step</a></li>
+                    <li><a href="#pdf">Is there a Form 106 PDF?</a></li>
                     <li><a href="#notloss">What isn&rsquo;t a loss</a></li>
                     <li><a href="#transit">Losses in transit</a></li>
                     <li><a href="#vs">Form 106 vs. 41 vs. 222</a></li>
@@ -105,6 +111,14 @@ export default function Page() {
                   <li><strong>Fix the cause</strong> and document what you changed.</li>
                 </ol>
 
+                <h2 id="pdf">Is there a DEA Form 106 PDF?</h2>
+                <p>Form 106 is filed online through DEA&rsquo;s Diversion Control website, not on paper. After you submit, you can print or save a copy for your records. What helps most is having every detail ready before you log in, especially the exact list of drugs, NDCs and quantities.</p>
+                <div className="kitcta kitcta-top" style={{ margin: "22px 0" }}>
+                  <div className="kitcta-txt"><span className="kitcta-eye">Free download</span><b>DEA Form 106 Prep Worksheet (PDF)</b><p>Incident details, notice dates, and a table for every drug lost with NDC and quantity. Fill it in, then file online. Not an official DEA form.</p></div>
+                  <div className="kitcta-act"><span className="kitcta-price">Free PDF</span><a className="btn btn-primary" href="/downloads/dea-form-106-theft-loss-worksheet.pdf" data-cta="template_download" target="_blank" rel="noopener">Download the worksheet <span className="ar">→</span></a></div>
+                </div>
+                <p dangerouslySetInnerHTML={H("Reporting listed chemicals instead? That&rsquo;s <strong>DEA Form 107</strong>, the theft or loss report for listed chemicals such as precursors. Controlled substances always go on Form 106.")} />
+
                 <h2 id="notloss">What isn&rsquo;t a loss</h2>
                 <ul>
                   <li dangerouslySetInnerHTML={H("<strong>Breakage and spills you can account for.</strong> A dropped vial isn&rsquo;t a theft or loss. If the drug can be recovered, it&rsquo;s destroyed and recorded on <a href=\"/blog/dea-form-41-requirements-and-pdf/\">DEA Form 41</a>. If it can&rsquo;t, document what happened in your inventory records.")} />
@@ -113,6 +127,15 @@ export default function Page() {
                   <li><strong>A lost or stolen blank Form 222.</strong> Unused order forms are reported to DEA separately, not on Form 106.</li>
                 </ul>
                 <p>If a count discrepancy is later explained (a miscount or a recording error), document the correction. If you&rsquo;ve already filed, tell your DEA field office.</p>
+
+                <div className="kitcta kitcta-top" style={{ margin: "26px 0" }}>
+                  <div className="kitcta-txt"><span className="kitcta-eye">Expired stock isn&rsquo;t a loss. Ship it out.</span><b>Controlled Substance Mail-Back Kit</b><p>Schedules I&ndash;V. Pack it, ship it back prepaid. We do all of the DEA paperwork and send a Certificate of Destruction.</p></div>
+                  <div className="kitcta-act" style={{ display: "flex", flexDirection: "column", gap: "8px", alignItems: "stretch" }}>
+                    <a className="btn btn-primary" href="/shop/?cart=ERX-CTL-C05-EA:1" data-cta="inline_add_to_cart" data-kit="controlled">Add 5-item kit &middot; {P("ERX-CTL-C05-EA")}</a>
+                    <a className="btn btn-primary" href="/shop/?cart=ERX-CTL-C10-EA:1" data-cta="inline_add_to_cart" data-kit="controlled">Add 20-item kit &middot; {P("ERX-CTL-C10-EA")}</a>
+                    <a href="/shop/controlled-substance-mail-back-kit/" data-cta="inline_see_sizes" data-kit="controlled" style={{ textAlign: "center", fontSize: "14px" }}>See all sizes &rarr;</a>
+                  </div>
+                </div>
 
                 <h2 id="transit">Losses in transit</h2>
                 <p dangerouslySetInnerHTML={H("When controlled substances go missing between registrants, <strong>21 CFR 1301.74(c)</strong> makes the <strong>supplier</strong> &mdash; the shipping registrant &mdash; responsible for reporting in-transit losses by the carrier it selected. If you&rsquo;re the receiver and a shipment arrives short or not at all, refuse or document the discrepancy and notify the supplier right away. That&rsquo;s one reason to use a vendor with tracked, tamper-evident packaging and a clean chain of custody.")} />
@@ -133,9 +156,10 @@ export default function Page() {
                 <h2 id="prevent">Preventing the next one</h2>
                 <p>Losses often trace back to expired and unwanted stock that sits in a cabinet long after anyone is counting it. A few habits shrink that risk:</p>
                 <ul>
-                  <li dangerouslySetInnerHTML={H("<strong>Keep a perpetual inventory</strong> and reconcile it on a schedule. See <a href=\"/blog/controlled-substance-inventory-and-recordkeeping/\">inventory &amp; recordkeeping</a>.")} />
+                  <li dangerouslySetInnerHTML={H("<strong>Keep a perpetual inventory</strong> and reconcile it on a schedule. See <a href=\"/blog/controlled-substance-inventory-and-recordkeeping/\">inventory &amp; recordkeeping</a> and our free <a href=\"/blog/controlled-substance-log-template/\">controlled substance log template</a>.")} />
                   <li><strong>Limit access</strong> and log who opens the safe or cabinet.</li>
                   <li><strong>Witness every waste</strong> and record it the same day.</li>
+                  <li dangerouslySetInnerHTML={H("<strong>Run a mock inspection.</strong> Our <a href=\"/blog/dea-inspection-checklist/\">DEA inspection checklist</a> covers what an investigator will look at after a loss.")} />
                   <li dangerouslySetInnerHTML={H("<strong>Get expired controls out of the building.</strong> A <a href=\"/shop/controlled-substance-mail-back-kit/\">controlled substance mail-back kit</a> takes them to DEA-registered destruction with chain of custody, Form 222 and Form 41 handled, and a Certificate of Destruction.")} />
                   <li dangerouslySetInnerHTML={H("<strong>Watch for diversion signs.</strong> Our guide to <a href=\"/blog/drug-diversion-in-healthcare-prevention-and-disposal/\">drug diversion in healthcare</a> covers what to look for.")} />
                 </ul>

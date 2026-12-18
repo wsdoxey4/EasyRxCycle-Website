@@ -39,6 +39,8 @@ const PRINTABLES: Item[] = [
     desc: "Separate Schedule II (exact count) and III to V sheets, with the date, time and signature fields an inventory needs." },
   { title: "Medication Destruction Record (PDF)", kind: "pdf", href: "/downloads/medication-destruction-record-template.pdf", cta: "Download PDF",
     desc: "A two-signature record of medications removed from use and shipped for destruction, with kit and tracking numbers." },
+  { title: "DEA Form 106 Prep Worksheet (PDF)", kind: "pdf", href: "/downloads/dea-form-106-theft-loss-worksheet.pdf", cta: "Download PDF",
+    desc: "Gather the incident details and every drug lost (NDC, strength, quantity) before you file DEA Form 106 online. Not an official DEA form." },
   { title: "DEA Form 41 Preparation Checklist (PDF)", kind: "pdf", href: "/downloads/dea-form-41-prep-checklist.pdf", cta: "Download PDF",
     desc: "What to have ready before you destroy controlled substances and complete Form 41 — a prep aid, not the official form." },
   { title: "U.S. Medical Waste Regulations by State (CSV)", kind: "csv", href: "/downloads/us-medical-waste-regulations-by-state.csv", cta: "Download dataset",
