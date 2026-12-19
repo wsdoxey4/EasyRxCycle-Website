@@ -147,6 +147,14 @@ export default function Page() {
                 <li><a href="/our-solutions/rcra-hazardous-pharmaceutical-waste/">RCRA hazardous drug disposal</a></li>
               </ul></div>
               <div className="relcol"><h3>Guides &amp; articles</h3><ul>
+                <li><a href="/blog/compounding-pharmacy-waste-disposal/">Compounding pharmacy waste: every stream</a></li>
+                <li><a href="/blog/expired-api-bulk-drug-substance-disposal/">Expired API and bulk drug substance disposal</a></li>
+                <li><a href="/blog/controlled-substance-api-disposal/">Controlled substance API disposal</a></li>
+                <li><a href="/blog/expired-compounded-medication-disposal/">Expired compounded preparations (BUD)</a></li>
+                <li><a href="/blog/compounded-semaglutide-tirzepatide-disposal/">Leftover compounded semaglutide and tirzepatide</a></li>
+                <li><a href="/blog/usp-797-cleanroom-waste-disposal/">USP 797 cleanroom waste</a></li>
+                <li><a href="/blog/hazardous-drug-spill-and-c-pec-wipe-disposal/">HD spill kit and C-PEC wipe disposal</a></li>
+                <li><a href="/blog/503b-outsourcing-facility-waste-disposal/">503B batch destruction</a></li>
                 <li><a href="/resources/compounding-pharmacy-waste-disposal-guide/">Free compounding pharmacies guide (PDF)</a></li>
                 <li><a href="/blog/how-to-dispose-of-controlled-drugs-for-compounding-pharmacies/">Controlled drug disposal for compounders</a></li>
                 <li><a href="/blog/rcra-subpart-p-hazardous-pharmaceutical-waste/">RCRA Subpart P explained</a></li>

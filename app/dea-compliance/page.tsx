@@ -55,6 +55,7 @@ const GROUPS: { id: string; h: string; lead: string; cards: Card[] }[] = [
     { href: "/blog/fire-department-sheriff-controlled-substance-disposal/", t: "Fire, EMS and sheriff’s offices", d: "Expired unit stock, jail medical and drop boxes." },
     { href: "/blog/testosterone-disposal/", t: "Testosterone", d: "Schedule III vials, pellets and creams for TRT clinics." },
     { href: "/blog/ketamine-disposal/", t: "Ketamine", d: "Expired vials, wastage and clinic closings." },
+    { href: "/blog/controlled-substance-api-disposal/", t: "Compounders: controlled API", d: "Testosterone, ketamine and other bulk powders." },
     { href: "/blog/dental-office-waste-disposal/", t: "Dental offices", d: "Sedation drugs plus every other dental waste stream." },
   ] },
 ];

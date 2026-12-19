@@ -82,6 +82,8 @@ export default function Page() {
                   </div>
                 </div>
 
+                <p className="post-related"><strong>Related guide:</strong> <a href="/blog/hazardous-drug-spill-and-c-pec-wipe-disposal/">HD spill kit and C-PEC wipe disposal</a></p>
+
                 <div className="postfaq">
                   <h2>Frequently asked questions</h2>
                   <div className="faq" style={{ marginTop: "18px" }}>

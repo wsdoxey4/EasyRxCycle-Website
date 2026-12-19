@@ -170,6 +170,9 @@ export default function Page() {
               <a className="svc" href="/blog/rcra-subpart-p-hazardous-pharmaceutical-waste/"><h4>RCRA Subpart P</h4><p>P/U-listed drugs and the management standard.</p></a>
               <a className="svc" href="/blog/who-regulates-pharmaceutical-waste-dea-epa-osha/"><h4>Who regulates it</h4><p>DEA, EPA, and OSHA — and what each covers.</p></a>
               <a className="svc" href="/blog/pharmacy-drug-return-process-recover-credit-on-expired-drugs/"><h4>The drug return process</h4><p>Credit returns vs. destruction, explained.</p></a>
+              <a className="svc" href="/blog/compounding-pharmacy-waste-disposal/"><h4>Compounding pharmacies</h4><p>Every compounding waste stream.</p></a>
+              <a className="svc" href="/blog/expired-api-bulk-drug-substance-disposal/"><h4>Expired API &amp; bulk powders</h4><p>How to sort and ship them.</p></a>
+              <a className="svc" href="/blog/503b-outsourcing-facility-waste-disposal/"><h4>503B batch destruction</h4><p>Rejected, expired and recalled lots.</p></a>
             </div>
           </div>
         </section>

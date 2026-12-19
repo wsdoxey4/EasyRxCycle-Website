@@ -132,6 +132,8 @@ export default function Page() {
                   </div>
                 </div>
 
+                <p className="post-related"><strong>Related guides:</strong> <a href="/blog/controlled-substance-api-disposal/">Controlled substance API disposal</a> · <a href="/blog/compounding-pharmacy-waste-disposal/">Compounding pharmacy waste disposal</a></p>
+
                 <div className="postfaq">
                   <h2>Frequently asked questions</h2>
                   <div className="faq" style={{ marginTop: "18px" }}>

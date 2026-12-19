@@ -98,6 +98,8 @@ export default function Page() {
                   </div>
                 </div>
 
+                <p className="post-related"><strong>Related guides:</strong> <a href="/resources/usp-800/">USP 800 requirements and compliance checklist</a> · <a href="/blog/hazardous-drug-spill-and-c-pec-wipe-disposal/">HD spill kit and C-PEC wipe disposal</a> · <a href="/blog/usp-797-cleanroom-waste-disposal/">USP 797 cleanroom waste</a></p>
+
                 <div className="postfaq">
                   <h2>Frequently asked questions</h2>
                   <div className="faq" style={{ marginTop: "18px" }}>

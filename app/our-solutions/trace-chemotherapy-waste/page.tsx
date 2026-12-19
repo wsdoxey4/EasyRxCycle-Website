@@ -180,6 +180,7 @@ export default function Page() {
               <a className="svc" href="/resources/usp-800/"><h4>USP 800</h4><p>Hazardous-drug handling standards.</p></a>
               <a className="svc" href="/blog/hazardous-pharmaceutical-waste-disposal-guide/"><h4>Bulk / RCRA-hazardous chemo</h4><p>When chemo is a hazardous waste.</p></a>
               <a className="svc" href="/blog/medical-waste-color-codes/"><h4>Color codes</h4><p>Yellow, black, red &amp; blue explained.</p></a>
+              <a className="svc" href="/blog/hazardous-drug-spill-and-c-pec-wipe-disposal/"><h4>Spill kits &amp; C-PEC wipes</h4><p>Trace vs. hazardous: where they go.</p></a>
             </div>
           </div>
         </section>
