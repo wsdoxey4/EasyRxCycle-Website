@@ -141,7 +141,7 @@ export default function Page() {
               <div className="relcol"><h3>Solutions you&rsquo;ll use</h3><ul>
 
               </ul></div>
-              <div className="relcol"><h3>Guides &amp; articles</h3><ul>
+              <div className="relcol"><h3>Guides &amp; articles</h3><ul><li><a href="/blog/fire-department-sheriff-controlled-substance-disposal/">Controlled substance disposal for fire, EMS and sheriff&apos;s offices</a></li>
                 <li><a href="/resources/ems-fire-waste-disposal-guide/">Free ems-fire guide (PDF)</a></li>
               </ul></div>
             </div>

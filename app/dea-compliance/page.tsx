@@ -45,7 +45,17 @@ const GROUPS: { id: string; h: string; lead: string; cards: Card[] }[] = [
     { href: "/blog/how-to-fill-out-dea-form-222/", t: "DEA Form 222", d: "How Schedule II order forms work." },
     { href: "/blog/reverse-distribution-for-controlled-substances/", t: "Reverse distribution", d: "How a reverse distributor handles controlled substances." },
     { href: "/blog/controlled-substance-wastage-requirements/", t: "Wasting controlled substances", d: "Wasted doses versus expired inventory." },
+    { href: "/blog/expired-controlled-substances-disposal/", t: "Expired controlled substances", d: "How to quarantine, log and dispose of expired stock." },
+    { href: "/blog/reverse-distributor-vs-mail-back/", t: "Reverse distributor vs. mail-back", d: "Pickup or mail-back: minimums, scheduling and paperwork compared." },
+    { href: "/blog/small-quantity-controlled-substance-disposal/", t: "Small quantities", d: "A few vials? No pickup minimum, same DEA rules." },
     { href: "/our-solutions/controlled-substance-destruction/", t: "Our controlled substance destruction", d: "Mail-back kits sized by weight, all 50 states." },
+  ] },
+  { id: "practice", h: "By practice and drug", lead: "Guides for the practices and drugs we see most often.", cards: [
+    { href: "/blog/veterinary-reverse-distributor/", t: "Veterinary clinics", d: "Euthanasia solution, ketamine and a change of DEA-registered vet." },
+    { href: "/blog/fire-department-sheriff-controlled-substance-disposal/", t: "Fire, EMS and sheriff’s offices", d: "Expired unit stock, jail medical and drop boxes." },
+    { href: "/blog/testosterone-disposal/", t: "Testosterone", d: "Schedule III vials, pellets and creams for TRT clinics." },
+    { href: "/blog/ketamine-disposal/", t: "Ketamine", d: "Expired vials, wastage and clinic closings." },
+    { href: "/blog/dental-office-waste-disposal/", t: "Dental offices", d: "Sedation drugs plus every other dental waste stream." },
   ] },
 ];
 

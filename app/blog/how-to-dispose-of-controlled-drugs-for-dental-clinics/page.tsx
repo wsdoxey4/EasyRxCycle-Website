@@ -130,6 +130,8 @@ export default function Page() {
                   </div>
                 </div>
 
+                <p className="post-related"><strong>Related guide:</strong> <a href="/blog/dental-office-waste-disposal/">Dental office waste disposal: every waste stream</a></p>
+
                 <div className="postfaq">
                   <h2>Frequently asked questions</h2>
                   <div className="faq" style={{ marginTop: "18px" }}>

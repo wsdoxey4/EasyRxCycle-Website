@@ -131,6 +131,7 @@ export default function IndustryStatePage({ ind, s }: { ind: Industry; s: StateI
                 <a className="svc" key={slug} href={`/our-solutions/${slug}/${s.slug}/`}><h4>{STREAMS[slug].name} in {s.name}</h4><p>{STREAMS[slug].takesLead}</p></a>
               ) : null)}
               {ind.slug === "veterinary" ? <a className="svc" href="/blog/veterinary-waste-disposal/"><h4>Veterinary waste disposal guide</h4><p>Every vet waste stream, from euthanasia solution to sharps.</p></a> : null}
+              {ind.slug === "dental" ? <a className="svc" href="/blog/dental-office-waste-disposal/"><h4>Dental office waste disposal guide</h4><p>Sharps, carpules, teeth, amalgam and sedation drugs.</p></a> : null}
               <a className="svc" href={`/locations/${s.slug}/`}><h4>Every service in {s.name}</h4><p>All waste streams we handle statewide.</p></a>
             </div>
           </div>

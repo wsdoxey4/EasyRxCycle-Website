@@ -308,6 +308,12 @@ export default function Page() {
               <a className="svc" href="/blog/closing-a-practice-controlled-substances/"><h4>Closing or selling a practice</h4><p>What to do with the controlled substances.</p></a>
               <a className="svc" href="/blog/dea-inspection-checklist/"><h4>DEA inspection checklist</h4><p>Find the gaps before an investigator does.</p></a>
               <a className="svc" href="/blog/controlled-substance-log-template/"><h4>Controlled substance log</h4><p>Free printable template.</p></a>
+              <a className="svc" href="/blog/expired-controlled-substances-disposal/"><h4>Expired controlled substances</h4><p>Quarantine, log and dispose of expired stock.</p></a>
+              <a className="svc" href="/blog/reverse-distributor-vs-mail-back/"><h4>Reverse distributor vs. mail-back</h4><p>Pickup or mail-back, compared.</p></a>
+              <a className="svc" href="/blog/small-quantity-controlled-substance-disposal/"><h4>Small quantities</h4><p>A few vials, no pickup minimum.</p></a>
+              <a className="svc" href="/blog/veterinary-reverse-distributor/"><h4>Veterinary clinics</h4><p>Euthanasia solution, ketamine, a new registrant.</p></a>
+              <a className="svc" href="/blog/fire-department-sheriff-controlled-substance-disposal/"><h4>Fire, EMS &amp; sheriff&rsquo;s offices</h4><p>Expired unit stock and drop boxes.</p></a>
+              <a className="svc" href="/blog/testosterone-disposal/"><h4>Testosterone &amp; ketamine</h4><p>Schedule III disposal for clinics.</p></a>
             </div>
             <p style={{ marginTop: "18px", textAlign: "center" }}><a href="/dea-compliance/">See every DEA compliance guide and free template <span className="ar">→</span></a></p>
           </div>

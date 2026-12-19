@@ -82,6 +82,8 @@ export default function Page() {
                   </div>
                 </div>
 
+                <p className="post-related"><strong>Related guides:</strong> <a href="/blog/expired-controlled-substances-disposal/">Expired controlled substances</a> · <a href="/blog/reverse-distributor-vs-mail-back/">Reverse distributor pickup vs. mail-back</a> · <a href="/blog/small-quantity-controlled-substance-disposal/">Disposing of a small amount</a></p>
+
                 <div className="postfaq">
                   <h2>Frequently asked questions</h2>
                   <div className="faq" style={{ marginTop: "18px" }}>

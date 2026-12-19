@@ -145,7 +145,7 @@ export default function Page() {
                 <li><a href="/our-solutions/sharps-disposal/">Sharps disposal</a></li>
                 <li><a href="/our-solutions/pharmaceutical-waste-disposal/">Pharmaceutical waste disposal</a></li>
               </ul></div>
-              <div className="relcol"><h3>Guides &amp; articles</h3><ul>
+              <div className="relcol"><h3>Guides &amp; articles</h3><ul><li><a href="/blog/ketamine-disposal/">Ketamine disposal: expired vials and closings</a></li>
                 <li><a href="/resources/iv-hydration-clinic-waste-disposal-guide/">Free IV hydration & ketamine guide (PDF)</a></li>
                 <li><a href="/blog/how-to-dispose-of-controlled-drugs-for-iv-hydration-and-ketamine-clinics/">Controlled drug disposal for ketamine clinics</a></li>
                 <li><a href="/blog/how-to-dispose-of-controlled-substances/">How to dispose of controlled substances</a></li>

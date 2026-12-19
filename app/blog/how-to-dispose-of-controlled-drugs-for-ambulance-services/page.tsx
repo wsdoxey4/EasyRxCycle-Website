@@ -157,6 +157,8 @@ export default function Page() {
                   </div>
                 </div>
 
+                <p className="post-related"><strong>Related guide:</strong> <a href="/blog/fire-department-sheriff-controlled-substance-disposal/">Controlled substance disposal for fire departments, EMS and sheriff offices</a></p>
+
                 <div className="postfaq">
                   <h2>Frequently asked questions</h2>
                   <div className="faq" style={{ marginTop: "18px" }}>

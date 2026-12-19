@@ -132,6 +132,12 @@ export default function Page() {
               <a className="svc" href="/our-solutions/biohazard-waste-disposal/"><h4 dangerouslySetInnerHTML={{ __html: "Biohazard / RMW" }} /><p dangerouslySetInnerHTML={{ __html: "Red-bag and regulated medical waste, by mail." }} /></a>
               <a className="svc" href="/resources/bloodborne-training/"><h4 dangerouslySetInnerHTML={{ __html: "Bloodborne training" }} /><p dangerouslySetInnerHTML={{ __html: "OSHA-required annual training for your staff." }} /></a>
               <a className="svc" href="/resources/certificate-of-destruction/"><h4 dangerouslySetInnerHTML={{ __html: "Certificate of Destruction" }} /><p dangerouslySetInnerHTML={{ __html: "What it is and why it protects you." }} /></a>
+              <a className="svc" href="/blog/sharps-disposal-by-mail/"><h4 dangerouslySetInnerHTML={{ __html: "Sharps disposal by mail" }} /><p dangerouslySetInnerHTML={{ __html: "How mail-back sharps programs work, costs and rules." }} /></a>
+              <a className="svc" href="/blog/glp1-pen-disposal/"><h4 dangerouslySetInnerHTML={{ __html: "GLP-1 pen disposal" }} /><p dangerouslySetInnerHTML={{ __html: "Ozempic, Wegovy, Zepbound and Mounjaro pens." }} /></a>
+              <a className="svc" href="/blog/dental-office-waste-disposal/"><h4 dangerouslySetInnerHTML={{ __html: "Dental office waste" }} /><p dangerouslySetInnerHTML={{ __html: "Sharps, carpules, teeth, amalgam and more." }} /></a>
+              <a className="svc" href="/blog/workplace-sharps-and-medication-disposal/"><h4 dangerouslySetInnerHTML={{ __html: "Workplace first aid" }} /><p dangerouslySetInnerHTML={{ __html: "Sharps and meds at nurse stations and first-aid rooms." }} /></a>
+              <a className="svc" href="/blog/sharps-container-sizes-and-types/"><h4 dangerouslySetInnerHTML={{ __html: "Container sizes" }} /><p dangerouslySetInnerHTML={{ __html: "Which sharps container size fits your volume." }} /></a>
+              <a className="svc" href="/blog/how-to-dispose-of-sharps-containers-a-complete-guide-by-state/"><h4 dangerouslySetInnerHTML={{ __html: "Rules by state" }} /><p dangerouslySetInnerHTML={{ __html: "Where to dispose of sharps containers, state by state." }} /></a>
             </div>
           </div>
         </section>

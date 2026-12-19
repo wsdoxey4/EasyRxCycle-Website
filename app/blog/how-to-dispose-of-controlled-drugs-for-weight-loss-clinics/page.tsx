@@ -135,6 +135,8 @@ export default function Page() {
                   </div>
                 </div>
 
+                <p className="post-related"><strong>Related guide:</strong> <a href="/blog/glp1-pen-disposal/">How to dispose of Ozempic, Wegovy, Zepbound and Mounjaro pens</a></p>
+
                 <div className="postfaq">
                   <h2>Frequently asked questions</h2>
                   <div className="faq" style={{ marginTop: "18px" }}>
